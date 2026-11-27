@@ -71,16 +71,7 @@ textarea{min-height:96px;font-size:17px}
 ul.plain{margin:0;padding-left:1.2em}
 /* practice */
 .quizbox{min-height:280px}
-.slots{display:flex;flex-direction:column;gap:6px;margin:12px 0}
-.slot{border:1px dashed var(--line);border-radius:10px;padding:6px 12px;min-height:40px;font-size:18px;background:#fffaf0}
-.slot.ok{border-style:solid;border-color:var(--s2);background:#eef6ef}
-.choices{display:flex;flex-wrap:wrap;gap:8px}
-.choice{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:17px}
-.choice.used{visibility:hidden}
-.shake{animation:sh .35s}
-@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .hint{margin-top:8px;font-size:15px}
-.diff .ok{color:#2d5f38}.diff .ng{color:#b23b2b;text-decoration:underline wavy}
 .grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .grade button{padding:12px 4px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px}
 .grade .g0{border-color:#e6b7ae}.grade .g1{border-color:#ecd39a}.grade .g2{border-color:#a9cfb0}
@@ -226,7 +217,7 @@ function deckNos(deck){
 }
 function vPractice(){
   const decks=[["due","きょうの復習"],["learning","練習中"],["learned","覚えた"],["mine","覚えた＋練習中"],["new","新しい歌"],["all","入っている歌ぜんぶ"]];
-  const modes=[["recall","訳から思い出す"],["order","句を並べる"],["write","書いてみる"]];
+  const modes=[["recall","訳から思い出す"],["head","頭の字から思い出す"]];
   const n = deckNos(Q.deck).length;
   $("#main").innerHTML = `
   <div class="card sans">
@@ -234,7 +225,7 @@ function vPractice(){
     <div class="row" style="margin:4px 0 12px">${decks.map(([k,l])=>`<button class="btn ${Q.deck===k?"on":""}" data-deck="${k}">${l}<span class="muted"> ${deckNos(k).length}</span></button>`).join("")}</div>
     <div class="small muted">どうやって</div>
     <div class="row" style="margin:4px 0 14px">${modes.map(([k,l])=>`<button class="btn ${Q.mode===k?"on":""}" data-mode="${k}">${l}</button>`).join("")}</div>
-    <div class="small muted" style="margin-bottom:10px">${({recall:"現代語訳だけを見て、歌を声に出して言ってみる。ヒントは作者、決まり字、初句の順。言えたかどうかは自分で選ぶ。",order:"現代語訳を見て、ばらばらの句から正しい順に選ぶ。ほかの歌の句がまざっている。",write:"現代語訳を見て、歌をひらがなか漢字で打つ。合っている字と違う字を色で見せる。"})[Q.mode]}</div>
+    <div class="small muted" style="margin-bottom:10px">${({recall:"現代語訳を見て、歌をそらんじる。ヒントは最初の1文字、3文字、初句の順。言えたかどうかは自分で選ぶ。",head:"最初の1文字だけを見て、歌をそらんじる。ヒントは3文字、現代語訳、初句の順。言えたかどうかは自分で選ぶ。"})[Q.mode]}</div>
     <button class="btn primary" id="start" ${n?"":"disabled"}>はじめる（${n}首）</button>
     ${Q.deck==="due"&&!n?`<span class="small muted">　きょうの復習は済んでいます。ほかの組を選んでください。</span>`:""}
   </div>
@@ -253,19 +244,19 @@ function nextQ(){
     $("#quiz").innerHTML=`<div class="card"><h2>おつかれさまでした</h2><p class="sans">${Q.done}首やりました。${dueList().length?`きょうの復習がまだ ${dueList().length}首あります。`:""}</p><button class="btn" onclick="go('practice')">練習の最初へ</button></div>`;
     return;
   }
-  ({recall:qRecall, order:qOrder, write:qWrite})[Q.mode](byNo[Q.queue[Q.i]]);
+  qRecall(byNo[Q.queue[Q.i]]);
   $("#quiz").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function qHead(p){
   return `<div class="row sans small muted" style="justify-content:space-between"><span>${Q.i+1} / ${Q.queue.length}　<span class="pill">${esc(p.category)}</span></span><span class="pill st${st(p.no).level}">${LV[st(p.no).level]}</span></div>
-  <div class="big-trans">${esc(p.translation)}</div>`;
+  ${Q.mode==="head"&&Q.stage===0?`<div class="big-trans" style="font-size:44px;text-align:center;letter-spacing:.2em">${esc(head(p,1))}</div>`:`<div class="big-trans">${esc(p.translation)}</div>`}`;
 }
+const head=(p,n)=>p.kana.replace(/\s/g,"").slice(0,n);
+const hintSteps=()=>Q.mode==="head"
+  ? [p=>`最初の3文字：「${esc(head(p,3))}」`, p=>`現代語訳：${esc(p.translation)}`, p=>`初句：${esc(ku(p)[0])}`]
+  : [p=>`最初の1文字：「${esc(head(p,1))}」`, p=>`最初の3文字：「${esc(head(p,3))}」`, p=>`初句：${esc(ku(p)[0])}`];
 function hintHTML(p){
-  const h=[];
-  if(Q.hint>=1) h.push(`作者：${esc(p.author)}（${esc(p.authorKana)}）`);
-  if(Q.hint>=2) h.push(`決まり字：「${esc(p.kimariji)}」`);
-  if(Q.hint>=3) h.push(`初句：${esc(ku(p)[0])}`);
-  return h.map(x=>`<div class="hint sans">${x}</div>`).join("");
+  return hintSteps().slice(0,Q.hint).map(f=>`<div class="hint">${f(p)}</div>`).join("");
 }
 function gradeHTML(){
   return `<div class="grade sans"><button class="g0" data-g="0">言えなかった</button><button class="g1" data-g="1">あいまい</button><button class="g2" data-g="2">言えた</button></div>`;
@@ -292,64 +283,8 @@ function qRecall(p){
   };
   draw();
 }
-function qOrder(p){
-  const right=ku(p);
-  const others=shuffle(POEMS.filter(x=>x.no!==p.no)).slice(0,3).map(x=>ku(x)[Math.random()*5|0]);
-  const pool=shuffle([...right.map((t,i)=>({t,i})), ...others.map(t=>({t,i:-1}))]);
-  let pos=0, miss=0;
-  const box=$("#quiz");
-  box.innerHTML=`<div class="card quizbox">${qHead(p)}
-    <div class="slots">${right.map((_,i)=>`<div class="slot" id="sl${i}"></div>`).join("")}</div>
-    <div class="choices">${pool.map((c,k)=>`<button class="choice" data-k="${k}">${esc(c.t)}</button>`).join("")}</div>
-    <div id="after"></div></div>`;
-  box.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
-    const c=pool[+b.dataset.k];
-    if(c.i===pos || (c.t===right[pos])){
-      $("#sl"+pos).textContent=c.t; $("#sl"+pos).classList.add("ok"); b.classList.add("used"); pos++;
-      if(pos===right.length){
-        const g = miss===0?2:(miss<=2?1:0);
-        $("#after").innerHTML=`<div class="kana" style="margin-top:8px">${esc(p.kana)}　<button class="speak" id="sp">読み上げ</button> <button class="speak" id="det">解説を見る</button></div>
-          <p class="sans small">${miss?`まちがい ${miss}回。`:"まちがいなし。"}おすすめのボタンに枠を付けました。違うと思えば、ほかのボタンを押してください。</p>${gradeHTML()}`;
-        $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
-        document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
-        bindGrade(p);
-      }
-    } else { miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
-  });
-}
 function toHira(s){ return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)); }
 function norm(s){ return toHira(String(s)).replace(/[\s　、。,.・「」]/g,""); }
-function lcs(a,b){
-  const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Uint16Array(n+1));
-  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
-  const hit=new Array(n).fill(false); let i=m,j=n;
-  while(i&&j){ if(a[i-1]===b[j-1]){hit[j-1]=true;i--;j--;} else if(d[i-1][j]>=d[i][j-1]) i--; else j--; }
-  return {len:d[m][n], hit};
-}
-function qWrite(p){
-  const box=$("#quiz");
-  box.innerHTML=`<div class="card quizbox">${qHead(p)}${hintHTML(p)}
-    <textarea id="ans" placeholder="ひらがなでも漢字まじりでも"></textarea>
-    <div class="row" style="margin-top:8px"><button class="btn" id="hint" ${Q.hint>=3?"disabled":""}>ヒント</button><button class="btn teal" id="chk">答え合わせ</button></div>
-    <div id="after"></div></div>`;
-  $("#hint").onclick=()=>{ const v=$("#ans").value; Q.hint++; qWrite(p); $("#ans").value=v; };
-  $("#chk").onclick=()=>{
-    const a=norm($("#ans").value);
-    const cands=[p.yomi,p.kana,p.kami+p.shimo].map(norm);
-    let best=null;
-    cands.forEach(c=>{ const r=lcs(a,c); const score=r.len/Math.max(c.length,a.length||1); if(!best||score>best.score) best={c,r,score}; });
-    const diff=[...best.c].map((ch,k)=>`<span class="${best.r.hit[k]?"ok":"ng"}">${esc(ch)}</span>`).join("");
-    const pct=Math.round(best.score*100);
-    const g = pct>=95?2:(pct>=70?1:0);
-    $("#after").innerHTML=`<p class="sans small" style="margin-top:12px">合っている字 ${pct}%（赤い字が抜けたところか違うところ）</p>
-      <div class="diff" style="font-size:18px">${diff}</div>
-      <div style="margin-top:10px">${wakaHTML(p)}</div>
-      <div class="row"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">解説を見る</button></div>${gradeHTML()}`;
-    $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
-    document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
-    bindGrade(p);
-  };
-}
 
 /* ---------- 百首の一覧 ---------- */
 let L={f:-1,q:""};
