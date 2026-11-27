@@ -234,7 +234,7 @@ function vPractice(){
     <div class="row" style="margin:4px 0 12px">${decks.map(([k,l])=>`<button class="btn ${Q.deck===k?"on":""}" data-deck="${k}">${l}<span class="muted"> ${deckNos(k).length}</span></button>`).join("")}</div>
     <div class="small muted">どうやって</div>
     <div class="row" style="margin:4px 0 14px">${modes.map(([k,l])=>`<button class="btn ${Q.mode===k?"on":""}" data-mode="${k}">${l}</button>`).join("")}</div>
-    <div class="small muted" style="margin-bottom:10px">${({recall:"現代語訳だけを見て、歌を声に出して言ってみる。ヒントは作者、決まり字、初句の順。言えたかは自分でつける。",order:"現代語訳を見て、ばらばらの句から正しい順に選ぶ。ほかの歌の句がまざっている。",write:"現代語訳を見て、歌をひらがなか漢字で打つ。合っている字と違う字を色で見せる。"})[Q.mode]}</div>
+    <div class="small muted" style="margin-bottom:10px">${({recall:"現代語訳だけを見て、歌を声に出して言ってみる。ヒントは作者、決まり字、初句の順。言えたかどうかは自分で選ぶ。",order:"現代語訳を見て、ばらばらの句から正しい順に選ぶ。ほかの歌の句がまざっている。",write:"現代語訳を見て、歌をひらがなか漢字で打つ。合っている字と違う字を色で見せる。"})[Q.mode]}</div>
     <button class="btn primary" id="start" ${n?"":"disabled"}>はじめる（${n}首）</button>
     ${Q.deck==="due"&&!n?`<span class="small muted">　きょうの復習は済んでいます。ほかの組を選んでください。</span>`:""}
   </div>
@@ -284,7 +284,7 @@ function qRecall(p){
       ${Q.stage===0?`${hintHTML(p)}
         <div class="row" style="margin-top:14px"><button class="btn" id="hint" ${Q.hint>=3?"disabled":""}>ヒント</button><button class="btn teal" id="show">答えを見る</button></div>`
       :`<div style="margin-top:10px">${wakaHTML(p)}</div>
-        <div class="row" style="margin-top:6px"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">この歌のくわしく</button></div>
+        <div class="row" style="margin-top:6px"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">解説を見る</button></div>
         ${gradeHTML()}`}
     </div>`;
     if(Q.stage===0){ $("#hint").onclick=()=>{Q.hint++;draw()}; $("#show").onclick=()=>{Q.stage=1;draw()}; }
@@ -308,8 +308,8 @@ function qOrder(p){
       $("#sl"+pos).textContent=c.t; $("#sl"+pos).classList.add("ok"); b.classList.add("used"); pos++;
       if(pos===right.length){
         const g = miss===0?2:(miss<=2?1:0);
-        $("#after").innerHTML=`<div class="kana" style="margin-top:8px">${esc(p.kana)}　<button class="speak" id="sp">読み上げ</button> <button class="speak" id="det">くわしく</button></div>
-          <p class="sans small">${miss?`まちがい ${miss}回。`:"まちがいなし。"}つけ方は変えられます。</p>${gradeHTML()}`;
+        $("#after").innerHTML=`<div class="kana" style="margin-top:8px">${esc(p.kana)}　<button class="speak" id="sp">読み上げ</button> <button class="speak" id="det">解説を見る</button></div>
+          <p class="sans small">${miss?`まちがい ${miss}回。`:"まちがいなし。"}おすすめのボタンに枠を付けました。違うと思えば、ほかのボタンを押してください。</p>${gradeHTML()}`;
         $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
         document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
         bindGrade(p);
@@ -344,7 +344,7 @@ function qWrite(p){
     $("#after").innerHTML=`<p class="sans small" style="margin-top:12px">合っている字 ${pct}%（赤い字が抜けたところか違うところ）</p>
       <div class="diff" style="font-size:18px">${diff}</div>
       <div style="margin-top:10px">${wakaHTML(p)}</div>
-      <div class="row"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">くわしく</button></div>${gradeHTML()}`;
+      <div class="row"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">解説を見る</button></div>${gradeHTML()}`;
     $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
     document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
     bindGrade(p);
@@ -369,15 +369,20 @@ function drawGrid(){
   document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>go("poem",+b.dataset.no));
 }
 
-/* ---------- 一首のくわしく ---------- */
+/* ---------- 一首の解説 ---------- */
 let back="list";
-function openPoem(no){ back=view; go("poem",no); }
-function vPoem(no){
+function openPoem(no){
+  if(view==="practice"){ vPoem(no, $("#sheet")); $("#modal").classList.add("on"); $("#sheet").scrollTop=0; return; }
+  back=view; go("poem",no);
+}
+function vPoem(no, box){
   const p=byNo[no]; if(!p) return;
+  const inSheet=!!box; box=box||$("#main");
+  const q=s=>box.querySelector(s), qa=s=>box.querySelectorAll(s);
   const s=st(no);
   const idx=POEMS.indexOf(p), prevNo=POEMS[idx-1]?.no, nextNo=POEMS[idx+1]?.no;
-  $("#main").innerHTML=`
-  <button class="back sans" id="bk">← もどる</button>
+  box.innerHTML=`
+  ${inSheet?`<button class="close" id="bk">×</button>`:`<button class="back sans" id="bk">← もどる</button>`}
   <div class="card">
     <div class="row sans small muted" style="justify-content:space-between"><span>${p.no}番　${esc(p.category)}　決まり字「${esc(p.kimariji)}」</span>
       <span><button class="speak" id="sp">読み上げ</button></span></div>
@@ -404,25 +409,25 @@ function vPoem(no){
     ${(p.links||[]).filter(l=>byNo[l.no]).length?`<h3>つながる歌</h3>${p.links.filter(l=>byNo[l.no]).map(l=>`<div style="margin:4px 0"><button class="chip" data-no="${l.no}"><span class="dot d${st(l.no).level}"></span>${l.no} ${esc(byNo[l.no].author)}「${esc(ku(byNo[l.no])[0])}」</button><span class="small">${esc(l.why)}</span></div>`).join("")}`:""}
     ${p.trivia?`<h3>覚える手がかり</h3><div>${esc(p.trivia)}</div>`:""}
   </div>
-  <div class="row sans" style="justify-content:space-between">
+  <div class="row sans" style="justify-content:space-between;${inSheet?"display:none":""}">
     <button class="btn" ${prevNo?"":"disabled"} id="prev">← ${prevNo?prevNo+"番":""}</button>
     <button class="btn" ${nextNo?"":"disabled"} id="next">${nextNo?nextNo+"番":""} →</button>
   </div>`;
-  $("#bk").onclick=()=>go(back==="poem"?"list":back);
-  $("#sp").onclick=()=>speak(p.yomi);
-  $("#prev").onclick=()=>prevNo&&go("poem",prevNo); $("#next").onclick=()=>nextNo&&go("poem",nextNo);
-  document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{setLevel(no,+b.dataset.lv);vPoem(no)});
-  document.querySelectorAll(".tok").forEach(b=>b.onclick=()=>{
-    document.querySelectorAll(".tok").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+  q("#bk").onclick=()=>inSheet?closeModal():go(back==="poem"?"list":back);
+  q("#sp").onclick=()=>speak(p.yomi);
+  q("#prev").onclick=()=>prevNo&&go("poem",prevNo); q("#next").onclick=()=>nextNo&&go("poem",nextNo);
+  qa("[data-lv]").forEach(b=>b.onclick=()=>{setLevel(no,+b.dataset.lv);vPoem(no,inSheet?box:undefined)});
+  qa(".tok").forEach(b=>b.onclick=()=>{
+    qa(".tok").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
     const w=p.words[+b.dataset.k];
-    $("#ti").innerHTML=`<b>${esc(w.t)}</b>　${esc(w.p)}${w.n?`<div>${esc(w.n)}</div>`:""}`;
+    q("#ti").innerHTML=`<b>${esc(w.t)}</b>　${esc(w.p)}${w.n?`<div>${esc(w.n)}</div>`:""}`;
   });
-  $("#alltok").onclick=()=>{
-    const t=$("#toktable");
+  q("#alltok").onclick=()=>{
+    const t=q("#toktable");
     t.innerHTML=t.innerHTML?"":`<div class="sans small" style="margin-top:8px">${p.words.map(w=>`<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc(w.t)}</b>　${esc(w.p)}${w.n?`<span class="muted">　${esc(w.n)}</span>`:""}</div>`).join("")}</div>`;
   };
-  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>openGlo(b.dataset.g));
-  document.querySelectorAll(".chip[data-no]").forEach(b=>b.onclick=()=>go("poem",+b.dataset.no));
+  qa("[data-g]").forEach(b=>b.onclick=()=>openGlo(b.dataset.g));
+  qa(".chip[data-no]").forEach(b=>b.onclick=()=>inSheet?vPoem(+b.dataset.no,box):go("poem",+b.dataset.no));
 }
 
 /* ---------- 年表 ---------- */
@@ -501,6 +506,8 @@ function toast(msg){
   document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
 }
 
+// 記録をブラウザに消されにくくする（対応していない端末では何もしない）
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();
 renderHdr();
 go("practice");
 </script>
