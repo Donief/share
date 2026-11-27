@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>百人一首 おぼえ帖</title>
+<style>
+:root{
+  --bg:#f6f1e7;--paper:#fffdf8;--ink:#2b2622;--sub:#7a6f63;--line:#e3d9c8;
+  --accent:#9c3d2e;--accent2:#2f5d62;--gold:#b08a3e;
+  --s0:#c9bfb1;--s1:#d9a441;--s2:#4f8a5b;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.7;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:10px 14px 0}
+header h1{margin:0;font-size:17px;letter-spacing:.12em;display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap}
+header h1 small{font-size:12px;color:var(--sub);letter-spacing:0;font-family:"Hiragino Sans",sans-serif}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:6px}
+nav button{background:none;border:0;padding:8px 12px;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px;color:var(--sub)}
+nav button.on{color:var(--ink);border-color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.sans{font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+.muted{color:var(--sub)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.teal{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.4}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);font-family:"Hiragino Sans",sans-serif}
+.st0{background:#efe9df;color:#6d6458}.st1{background:#f8ead0;color:#8a5f10}.st2{background:#dcecdf;color:#2d5f38}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.d0{background:var(--s0)}.d1{background:var(--s1)}.d2{background:var(--s2)}
+h2{font-size:17px;margin:0 0 10px;letter-spacing:.08em}
+h3{font-size:14px;margin:18px 0 6px;color:var(--accent);letter-spacing:.1em;font-family:"Hiragino Sans",sans-serif}
+.waka{font-size:22px;letter-spacing:.06em;line-height:1.9}
+.waka .shimo{padding-left:2em}
+.waka .ku{display:inline-block;white-space:nowrap;margin-right:.6em}
+.kana{font-size:13px;color:var(--sub);font-family:"Hiragino Sans",sans-serif}
+.trans{font-size:17px;line-height:1.9}
+.big-trans{font-size:19px;line-height:2;padding:6px 2px}
+/* progress */
+.bar{height:10px;border-radius:5px;background:#ebe3d5;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;position:relative}
+.tile .no{font-size:12px;color:var(--sub);font-family:"Hiragino Sans",sans-serif}
+.tile .first{font-size:15px}
+.tile .au{font-size:12px;color:var(--sub)}
+.tile::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--s0)}
+.tile.l1::before{background:var(--s1)}.tile.l2::before{background:var(--s2)}
+input[type=search],textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+textarea{min-height:96px;font-size:17px}
+/* tokens */
+.tokens{display:flex;flex-wrap:wrap;gap:4px 3px;font-size:19px}
+.tok{border:0;border-bottom:3px solid #ccc;background:none;padding:0 2px;line-height:1.6}
+.tok.sel{background:#fbefc9}
+.p-noun{border-color:#8aa1b1}.p-verb{border-color:#c0504d}.p-aux{border-color:#d9a441}.p-part{border-color:#9bbb59}
+.p-adj{border-color:#8064a2}.p-adv{border-color:#4bacc6}.p-other{border-color:#bbb}
+.legend{font-size:11px;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:3px;vertical-align:middle;background:var(--c)}
+.tokinfo{min-height:3.2em;margin-top:8px;padding:8px 12px;border-radius:10px;background:#f6f1e7;font-size:14px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 10px;margin:3px 4px 3px 0;background:#fff;font-size:14px}
+ul.plain{margin:0;padding-left:1.2em}
+/* practice */
+.quizbox{min-height:280px}
+.slots{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.slot{border:1px dashed var(--line);border-radius:10px;padding:6px 12px;min-height:40px;font-size:18px;background:#fffaf0}
+.slot.ok{border-style:solid;border-color:var(--s2);background:#eef6ef}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:17px}
+.choice.used{visibility:hidden}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.hint{margin-top:8px;font-size:15px}
+.diff .ok{color:#2d5f38}.diff .ng{color:#b23b2b;text-decoration:underline wavy}
+.grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.grade button{padding:12px 4px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px}
+.grade .g0{border-color:#e6b7ae}.grade .g1{border-color:#ecd39a}.grade .g2{border-color:#a9cfb0}
+/* timeline */
+.era{margin:18px 0 6px;font-size:15px;font-weight:bold;color:var(--accent2)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+.tl button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0}
+.tl .yr{display:inline-block;width:5.5em;font-size:12px;color:var(--sub);font-family:"Hiragino Sans",sans-serif}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px 40px}
+.close{float:right;border:0;background:none;font-size:22px}
+.lvl{display:flex;gap:6px}
+.lvl button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-size:14px}
+.lvl button.on.l0{background:#efe9df}.lvl button.on.l1{background:#f8ead0;border-color:var(--s1)}.lvl button.on.l2{background:#dcecdf;border-color:var(--s2)}
+.back{border:0;background:none;color:var(--accent);padding:0;margin-bottom:8px}
+.small{font-size:13px}
+.speak{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>百人一首 おぼえ帖 <small id="hdrStat"></small></h1>
+  <nav id="nav">
+    <button data-v="practice">練習</button>
+    <button data-v="list">歌</button>
+    <button data-v="timeline">年表</button>
+    <button data-v="glossary">文化と制度</button>
+    <button data-v="record">記録</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const POEMS = [{"no":38,"author":"右近","authorKana":"うこん","kami":"忘らるる 身をば思はず 誓ひてし","shimo":"人の命の 惜しくもあるかな","kana":"わすらるる みをばおもはず ちかひてし ひとのいのちの をしくもあるかな","yomi":"わすらるる みをばおもわず ちかいてし ひとのいのちの おしくもあるかな","kimariji":"わすら","category":"恋","translation":"あなたに忘れられる私の身のことは何とも思わない。ただ、神に誓って愛を約束したあなたの命が、誓いを破った罰で失われるのではないかと、惜しまれてならない。","words":[{"t":"忘ら","p":"動詞「忘る」ラ行四段・未然形"},{"t":"るる","p":"助動詞「る」受身・連体形","n":"忘られる＝あなたに忘れられる"},{"t":"身","p":"名詞","n":"自分自身"},{"t":"を","p":"格助詞"},{"t":"ば","p":"係助詞","n":"「は」が濁ったもの。強め"},{"t":"思は","p":"動詞「思ふ」ハ行四段・未然形"},{"t":"ず","p":"助動詞「ず」打消・連用形"},{"t":"誓ひ","p":"動詞「誓ふ」ハ行四段・連用形","n":"神仏にかけて愛を誓う"},{"t":"て","p":"助動詞「つ」完了・連用形"},{"t":"し","p":"助動詞「き」過去・連体形"},{"t":"人","p":"名詞","n":"誓った相手の男"},{"t":"の","p":"格助詞"},{"t":"命","p":"名詞"},{"t":"の","p":"格助詞"},{"t":"惜しく","p":"形容詞「惜し」シク活用・連用形"},{"t":"も","p":"係助詞"},{"t":"ある","p":"補助動詞「あり」ラ行変格・連体形"},{"t":"かな","p":"終助詞","n":"詠嘆「〜だなあ」"}],"grammar":"「忘らるる」は受身の「る」で「（あなたに）忘れられる」。「誓ひてし」は完了「つ」＋過去「き」で「誓ってしまった」。","source":"拾遺和歌集 恋四","kotobagaki":"題しらず","years":"生没年不詳（900年代前半）","eraYear":940,"era":"平安中期","authorBio":"醍醐天皇（在位897年〜930年）の中宮穏子（おんし）に仕えた女房。父が右近衛少将（うこんえのしょうしょう）だったことからの呼び名。藤原敦忠のほか、藤原師輔（もろすけ）・藤原朝忠（あさただ）・源順（みなもとの したごう）らとの恋が『大和物語』などに残る、恋多き人。","background":"自分のことより、誓いを破った相手が神罰を受けるのが惜しい、という形をとる。本当に相手の身を案じたとも、天罰が下るよという皮肉や呪いとも読め、読みが割れる。その二重性が読みどころ。","techniques":["「身をば思はず」と「命の惜しく」の対比","言葉の飾りは少なく、言い方の裏で読ませる"],"culture":["nyobo","utamonogatari","chokusen"],"links":[{"no":43,"why":"『大和物語』84段で右近の相手とされる藤原敦忠の歌"},{"no":54,"why":"決まり字が「わすら」と「わすれ」で紛らわしい"}],"trivia":"相手の敦忠は38歳ほどで早世した。"},{"no":43,"author":"権中納言敦忠","authorKana":"ごんちゅうなごん あつただ","kami":"逢ひ見ての 後の心に くらぶれば","shimo":"昔はものを 思はざりけり","kana":"あひみての のちのこころに くらぶれば むかしはものを おもはざりけり","yomi":"あいみての のちのこころに くらぶれば むかしはものを おもわざりけり","kimariji":"あひ","category":"恋","translation":"あなたと結ばれたあとの、この恋しく苦しい心に比べれば、会う前のもの思いなど、何も思っていなかったのと同じだったのだなあ。","words":[{"t":"逢ひ見","p":"動詞「逢ひ見る」マ行上一段・連用形","n":"男女が結ばれる"},{"t":"て","p":"接続助詞"},{"t":"の","p":"格助詞"},{"t":"後","p":"名詞","n":"読みは「のち」"},{"t":"の","p":"格助詞"},{"t":"心","p":"名詞"},{"t":"に","p":"格助詞"},{"t":"くらぶれ","p":"動詞「くらぶ」バ行下二段・已然形"},{"t":"ば","p":"接続助詞","n":"已然形について「〜と」"},{"t":"昔","p":"名詞","n":"会う前のころ"},{"t":"は","p":"係助詞"},{"t":"もの","p":"名詞"},{"t":"を","p":"格助詞"},{"t":"思は","p":"動詞「思ふ」ハ行四段・未然形","n":"「ものを思ふ」＝恋に悩む"},{"t":"ざり","p":"助動詞「ず」打消・連用形"},{"t":"けり","p":"助動詞「けり」詠嘆・終止形","n":"今になって気づいた「〜だったのだなあ」"}],"grammar":"已然形＋「ば」は「〜と」「〜ので」。「けり」は過去ではなく、今気づいた詠嘆。","source":"拾遺和歌集 恋二","kotobagaki":"","years":"906年〜943年","eraYear":930,"era":"平安中期","authorBio":"藤原時平（ときひら、菅原道真を追い落とした左大臣）の三男。美男で、和歌と琵琶の名手。権中納言まで進み、38歳ほどで死去。","background":"結ばれた翌朝に贈る後朝（きぬぎぬ）の歌とする読みが多い。会えたら悩みは消えると思っていたのに、会ったあとの方がずっと苦しい、という恋の逆説。右近（38番）に贈った歌かは確かめられない。","techniques":["「昔は〜ざりけり」で、今になって気づいた詠嘆"],"culture":["kinuginu","kayoikon","kanni"],"links":[{"no":38,"why":"『大和物語』で敦忠の恋の相手とされる右近の歌"},{"no":50,"why":"同じ「会ったあとの方が思いが強くなる」の型"}],"trivia":"かるたの読みは「のちのこころに」。古文で時間の後は「のち」と読む。"},{"no":45,"author":"謙徳公","authorKana":"けんとくこう","kami":"あはれとも いふべき人は 思ほえで","shimo":"身のいたづらに なりぬべきかな","kana":"あはれとも いふべきひとは おもほえで みのいたづらに なりぬべきかな","yomi":"あわれとも いうべきひとは おもおえで みのいたずらに なりぬべきかな","kimariji":"あはれ","category":"恋","translation":"「かわいそうに」と言ってくれそうな人は思い浮かばず、私はこのまま恋い焦がれて、むなしく死んでしまうにちがいないなあ。","words":[{"t":"あはれ","p":"感動詞","n":"「ああ、かわいそうに」という声"},{"t":"と","p":"格助詞"},{"t":"も","p":"係助詞"},{"t":"いふ","p":"動詞「言ふ」ハ行四段・終止形"},{"t":"べき","p":"助動詞「べし」当然・連体形","n":"「言ってくれるはずの」"},{"t":"人","p":"名詞"},{"t":"は","p":"係助詞"},{"t":"思ほえ","p":"動詞「思ほゆ」ヤ行下二段・未然形","n":"自然に思い浮かぶ"},{"t":"で","p":"接続助詞","n":"打消「〜ないで」"},{"t":"身","p":"名詞"},{"t":"の","p":"格助詞"},{"t":"いたづらに","p":"形容動詞「いたづらなり」ナリ活用・連用形","n":"むなしく。「いたづらになる」＝死ぬ"},{"t":"なり","p":"動詞「なる」ラ行四段・連用形"},{"t":"ぬ","p":"助動詞「ぬ」強意・終止形"},{"t":"べき","p":"助動詞「べし」推量・連体形"},{"t":"かな","p":"終助詞","n":"詠嘆"}],"grammar":"「ぬべし」は強意＋推量で「きっと〜してしまうだろう」。「いたづらになる」は死ぬことの婉曲な言い方。","source":"拾遺和歌集 恋五","kotobagaki":"もの言ひ侍りける女の、後につれなく侍りて、さらに逢はず侍りければ","years":"924年〜972年","eraYear":960,"era":"平安中期","authorBio":"藤原伊尹（これただ）。右大臣藤原師輔（もろすけ）の長男で、摂政・太政大臣になった。謙徳公は死後のおくり名。50番の藤原義孝の父。和歌所の別当として『後撰和歌集』の編纂にも関わったとされる。家集『一条摂政御集』では、身分の低い役人「大蔵史生倉橋豊蔭（おおくらのしせい くらはしの とよかげ）」になりきって恋の歌を並べている。","background":"詞書によると、言い寄っていた女が、のちに冷たくなって全く会ってくれなくなったときの歌。誰にも同情されずに恋死にするだろうと大げさに嘆いて、相手の心を動かそうとする。権力の頂点にいた人が、かわいそうな自分を演じているところが面白い。","techniques":["誇張：恋のために死ぬと言って相手の同情を誘う"],"culture":["sekkan","kanni","fumi"],"links":[{"no":50,"why":"子の藤原義孝の歌"}],"trivia":"三字決まり「あはれ」。「あ」で始まる歌は多いので、3字目まで聞く。"},{"no":50,"author":"藤原義孝","authorKana":"ふじわらの よしたか","kami":"君がため 惜しからざりし 命さへ","shimo":"長くもがなと 思ひけるかな","kana":"きみがため をしからざりし いのちさへ ながくもがなと おもひけるかな","yomi":"きみがため おしからざりし いのちさえ ながくもがなと おもいけるかな","kimariji":"きみがためを","category":"恋","translation":"あなたに会うためなら惜しくないと思っていた命までも、会えた今は、長くあってほしいと思うようになったことだ。","words":[{"t":"君","p":"名詞（代名詞的）","n":"あなた"},{"t":"が","p":"格助詞"},{"t":"ため","p":"名詞"},{"t":"惜しから","p":"形容詞「惜し」シク活用・未然形"},{"t":"ざり","p":"助動詞「ず」打消・連用形"},{"t":"し","p":"助動詞「き」過去・連体形"},{"t":"命","p":"名詞"},{"t":"さへ","p":"副助詞","n":"「〜までも」"},{"t":"長く","p":"形容詞「長し」ク活用・連用形"},{"t":"もがな","p":"終助詞","n":"願望「〜であればなあ」"},{"t":"と","p":"格助詞"},{"t":"思ひ","p":"動詞「思ふ」ハ行四段・連用形"},{"t":"ける","p":"助動詞「けり」詠嘆・連体形"},{"t":"かな","p":"終助詞","n":"詠嘆"}],"grammar":"「惜しからざりし」は過去の気持ち、「長くもがな」は今の願い。この対比だけで心の変化を言う。","source":"後拾遺和歌集 恋二","kotobagaki":"女のもとより帰りてつかはしける","years":"954年〜974年","eraYear":970,"era":"平安中期","authorBio":"父は45番の藤原伊尹（これただ）、子は三蹟（さんせき）の一人で書の名人の藤原行成（ゆきなり）。974年の疱瘡（天然痘）の流行で、兄の挙賢（たかかた）と同じ日に21歳で亡くなった（『大鏡』）。仏道にも厚かった。","background":"女のもとから帰って贈った後朝（きぬぎぬ）の歌。会う前は捨ててもよかった命が、会った後は長く生きたくなった。若くして死んだ作者の人生を知ると、読む側が重ねて胸に来る。定家がそれを理由に選んだかは分からない。","techniques":["飾りの少ない素直な詠みぶり","過去（ざりし）と今の願い（もがな）の対比"],"culture":["kinuginu","kayoikon","sekkan"],"links":[{"no":45,"why":"父の謙徳公（藤原伊尹）の歌"},{"no":43,"why":"同じ「会ったあとの方が」の型"},{"no":54,"why":"命の願いが正反対（長く生きたい／今日で終わりたい）"}],"trivia":"六字決まり「きみがためを」。「君がため」で始まる15番光孝天皇と区別するため、6字目の「を」まで聞く。"},{"no":54,"author":"儀同三司母","authorKana":"ぎどうさんしのはは","kami":"忘れじの 行く末までは 難ければ","shimo":"今日を限りの 命ともがな","kana":"わすれじの ゆくすゑまでは かたければ けふをかぎりの いのちともがな","yomi":"わすれじの ゆくすえまでは かたければ きょうをかぎりの いのちともがな","kimariji":"わすれ","category":"恋","translation":"「いつまでも忘れない」というあなたの言葉が、遠い先まで変わらないのは難しいだろうから、そう言ってもらえた今日を最後とする命であってほしい。","words":[{"t":"忘れ","p":"動詞「忘る」ラ行下二段・未然形"},{"t":"じ","p":"助動詞「じ」打消意志・終止形","n":"「忘れまい」"},{"t":"の","p":"格助詞","n":"「忘れじ」という言葉を受けて「〜という」"},{"t":"行く末","p":"名詞","n":"遠い将来"},{"t":"まで","p":"副助詞"},{"t":"は","p":"係助詞"},{"t":"難けれ","p":"形容詞「難し」ク活用・已然形"},{"t":"ば","p":"接続助詞","n":"已然形について「〜ので」"},{"t":"今日","p":"名詞","n":"読みは「きょう」"},{"t":"を","p":"格助詞"},{"t":"限り","p":"名詞","n":"最後"},{"t":"の","p":"格助詞"},{"t":"命","p":"名詞"},{"t":"と","p":"格助詞"},{"t":"もがな","p":"終助詞","n":"願望"}],"grammar":"「忘れじ」の「じ」は打消意志「〜まい」。相手の言葉をそのまま歌に引き込んでいる。","source":"新古今和歌集 恋三","kotobagaki":"中関白通ひそめ侍りけるころ","years":"生年不詳〜996年","eraYear":990,"era":"平安中期","authorBio":"高階貴子（たかしなの きし）。藤原道隆（中関白）の妻。子の伊周（これちか）は准大臣になり、その唐名が儀同三司。娘の定子（ていし）は一条天皇の中宮で、清少納言が仕えた。道隆の死後に一家は藤原道長に押され、伊周は996年に失脚、貴子も同年に亡くなった。","background":"夫の道隆が通い始めたころの歌。「忘れない」という言葉が先までは続かないだろうから、幸せな今日のうちに命が終わってほしい。のちの一家の没落を知って読むと、さらに重く響く。","techniques":["相手の言葉「忘れじ」の引用","「難ければ」で不安を言い切り「もがな」で願う"],"culture":["kayoikon","sekkan","kokyu"],"links":[{"no":50,"why":"命の願いが正反対"},{"no":57,"why":"娘の定子と、紫式部が仕えた彰子が張り合った"},{"no":38,"why":"決まり字が「わすれ」と「わすら」で紛らわしい"}],"trivia":"三字決まり「わすれ」。38番の「わすら」と3字目で分かれる。"},{"no":57,"author":"紫式部","authorKana":"むらさきしきぶ","kami":"めぐり逢ひて 見しやそれとも わかぬ間に","shimo":"雲隠れにし 夜半の月かな","kana":"めぐりあひて みしやそれとも わかぬまに くもがくれにし よはのつきかな","yomi":"めぐりあいて みしやそれとも わかぬまに くもがくれにし よわのつきかな","kimariji":"め","category":"雑","translation":"久しぶりに巡り会えたのに、見たのがあなただったのかどうかも見分けがつかないうちに、雲に隠れてしまった夜中の月のように、あなたは帰ってしまったことよ。","words":[{"t":"めぐり逢ひ","p":"動詞「めぐり逢ふ」ハ行四段・連用形","n":"「めぐり」は月の運行とも響く"},{"t":"て","p":"接続助詞"},{"t":"見","p":"動詞「見る」マ行上一段・連用形"},{"t":"し","p":"助動詞「き」過去・連体形"},{"t":"や","p":"係助詞","n":"疑問"},{"t":"それ","p":"代名詞","n":"あなた（その人）"},{"t":"と","p":"格助詞"},{"t":"も","p":"係助詞"},{"t":"わか","p":"動詞「分く」カ行四段・未然形","n":"見分ける"},{"t":"ぬ","p":"助動詞「ず」打消・連体形"},{"t":"間","p":"名詞"},{"t":"に","p":"格助詞"},{"t":"雲隠れ","p":"動詞「雲隠る」ラ行下二段・連用形"},{"t":"に","p":"助動詞「ぬ」完了・連用形"},{"t":"し","p":"助動詞「き」過去・連体形"},{"t":"夜半","p":"名詞","n":"夜中。読みは「よわ」"},{"t":"の","p":"格助詞"},{"t":"月","p":"名詞","n":"友達を月にたとえる"},{"t":"かな","p":"終助詞","n":"詠嘆"}],"grammar":"「わかぬ」の「ぬ」は打消「ず」の連体形、「雲隠れにし」の「に」は完了「ぬ」の連用形。同じ「ぬ」「に」でも別物。","source":"新古今和歌集 雑上","kotobagaki":"はやくよりわらはともだちに侍りける人の、年ごろへて行きあひたる、ほのかにて七月十日ごろ、月にきほひて帰り侍りければ","years":"970年代〜1010年代ごろ","eraYear":1005,"era":"平安中期","authorBio":"藤原為時（ためとき、越前守）の娘。一条天皇（在位986年〜1011年）の中宮彰子（しょうし、藤原道長の娘）に仕え、『源氏物語』（1008年ごろ）を書いた。","background":"歌だけ読むと恋の歌に見えるが、詞書で相手は幼なじみの女友達と分かる。久しぶりの再会が短すぎた寂しさを、すぐ雲に隠れる月に重ねた。家集『紫式部集』の最初の歌。新古今と紫式部集では結句が「夜半の月かげ」で、百人一首は「夜半の月かな」。","techniques":["見立て：友達を夜半の月にたとえる","縁語：めぐり・雲隠れ・月"],"culture":["kotobagaki","mitate","kokyu","nyobo"],"links":[{"no":54,"why":"仕えた彰子は、54番の作者の娘・定子と宮中で張り合った"}],"trivia":"一字決まり「め」（むすめふさほせ）。"},{"no":77,"author":"崇徳院","authorKana":"すとくいん","kami":"瀬をはやみ 岩にせかるる 滝川の","shimo":"われても末に 逢はむとぞ思ふ","kana":"せをはやみ いはにせかるる たきがはの われてもすゑに あはむとぞおもふ","yomi":"せをはやみ いわにせかるる たきがわの われてもすえに あわんとぞおもう","kimariji":"せ","category":"恋","translation":"川の瀬の流れが速いので、岩にせき止められる急流が二つに分かれても、また先で一つになるように、今は引き離されても、いつかきっとあなたに会おうと思う。","words":[{"t":"瀬","p":"名詞","n":"川の浅く流れの速いところ"},{"t":"を","p":"間投助詞"},{"t":"はや","p":"形容詞「早し」ク活用・語幹"},{"t":"み","p":"接尾語","n":"「〜を＋語幹＋み」で「〜が…なので」"},{"t":"岩","p":"名詞"},{"t":"に","p":"格助詞"},{"t":"せか","p":"動詞「塞く」カ行四段・未然形","n":"せき止める"},{"t":"るる","p":"助動詞「る」受身・連体形"},{"t":"滝川","p":"名詞","n":"滝のような急流"},{"t":"の","p":"格助詞","n":"「〜のように」（ここまでが序詞）"},{"t":"われ","p":"動詞「割る」ラ行下二段・連用形","n":"水が分かれる／二人が別れる"},{"t":"て","p":"接続助詞"},{"t":"も","p":"係助詞"},{"t":"末","p":"名詞","n":"川の下流／将来"},{"t":"に","p":"格助詞"},{"t":"逢は","p":"動詞「逢ふ」ハ行四段・未然形","n":"水が合う／二人が会う"},{"t":"む","p":"助動詞「む」意志・終止形"},{"t":"と","p":"格助詞"},{"t":"ぞ","p":"係助詞","n":"強め。結びは連体形"},{"t":"思ふ","p":"動詞「思ふ」ハ行四段・連体形","n":"「ぞ」の結び"}],"grammar":"「瀬をはやみ」は「名詞＋を＋形容詞語幹＋み」で「瀬が速いので」。「ぞ〜思ふ」は係り結びで、結びが連体形。","source":"詞花和歌集 恋上","kotobagaki":"題しらず","years":"1119年〜1164年","eraYear":1150,"era":"平安後期","authorBio":"第75代天皇（在位1123年〜1141年）。鳥羽天皇の第一皇子だが、実は曽祖父の白河法皇の子だという話が『古事談』にあり、父に疎まれたとされる。和歌を好み、『詞花和歌集』を作らせた。1156年の保元の乱で後白河天皇方に敗れ、讃岐（今の香川県）に流されて1164年にその地で亡くなった。","background":"上皇のときの『久安百首』（1150年ごろ）で詠んだ恋の歌。初めの形は少し違ったとする説がある。上の句の急流が岩で割れる情景が、下の句の「別れてもまた会う」へ重なる。のちに怨霊として恐れられたので、讃岐に流された悲運と重ねて読まれることも多いが、詠んだのは乱より前。","techniques":["序詞：「瀬をはやみ岩にせかるる滝川の」が「われても」を導く","掛詞：「われ」は水が分かれると二人が別れる","縁語：瀬・岩・滝川・われ・末・逢ふ"],"culture":["jokotoba","kakekotoba","insei","hogen","chokusen"],"links":[{"no":99,"why":"同じく乱に敗れて流された後鳥羽院の歌"}],"trivia":"一字決まり「せ」（むすめふさほせ）。落語「崇徳院」は、この上の句だけを手がかりに、ひと目ぼれの相手を探し回る話。"}];
+const GLOSSARY = [{"id":"kakekotoba","title":"掛詞","kana":"かけことば","group":"歌の技法","summary":"同じ音に二つの意味を重ねる技法。","body":"一つの言葉に、音が同じ二つの意味を持たせる。「まつ」に松と待つ、「ながめ」に長雨と眺め、のように重ねて、31音の中に景色と心の両方を入れる。77番の「われても」は、水が分かれることと、二人が別れることの両方。","poems":[77]},{"id":"jokotoba","title":"序詞","kana":"じょことば","group":"歌の技法","summary":"ある言葉を引き出すための前置きの句。","body":"後の言葉を導くために置く、7音以上の前置き。枕詞と違って決まった形がなく、作者が自由に作る。多くは景色を描き、そのあとの心の言葉に重ねる。77番では「瀬をはやみ岩にせかるる滝川の」までが序詞で、「われても」を引き出す。","poems":[77]},{"id":"mitate","title":"見立て","kana":"みたて","group":"歌の技法","summary":"あるものを別のものになぞらえる技法。","body":"目の前のものや人を、似た別のものとして詠む。雪を花に、紅葉を錦に、などが多い。57番の紫式部は、すぐ帰ってしまった友達を、雲にすぐ隠れる夜半の月に見立てた。","poems":[57]},{"id":"kimariji","title":"決まり字","kana":"きまりじ","group":"歌の技法","summary":"上の句の何字目でその歌と決まるか。","body":"かるたで、読み上げの何字目まで聞けばどの歌か分かるかを決まり字という。1字で決まる歌は7首あり、頭の字をつないで「むすめふさほせ」と覚える（57番の「め」、77番の「せ」など）。似た出だしの歌があるほど長くなり、50番「きみがためを」は6字。","poems":[57,77,50,38,54]},{"id":"chokusen","title":"勅撰和歌集","kana":"ちょくせんわかしゅう","group":"歌の場と書物","summary":"天皇や上皇の命令で作られた公式の歌集。","body":"最初は『古今和歌集』（905年ごろ）。そのあと『後撰』『拾遺』『後拾遺』『金葉』『詞花』『千載』『新古今』と続き、ここまでの八つを八代集という。百人一首の歌は全部、勅撰和歌集から選ばれている。歌集は春・夏・秋・冬・恋・雑などの部に分かれる。","poems":[38,43,45,50,54,57,77]},{"id":"kotobagaki","title":"詞書","kana":"ことばがき","group":"歌の場と書物","summary":"歌の前に置かれた、詠んだ事情の説明。","body":"いつ、どこで、誰に、どういう事情で詠んだかを書いた前置き。歌だけでは分からないことが、詞書で分かる。57番は恋の歌に読めるが、詞書で相手が幼なじみの女友達と分かる。事情が分からない歌には「題しらず」と書く。","poems":[57,45,50,54]},{"id":"utamonogatari","title":"歌物語","kana":"うたものがたり","group":"歌の場と書物","summary":"歌を中心に、詠まれた事情を物語にしたもの。","body":"短い話の中に歌を置き、その歌が詠まれたいきさつを語る。『伊勢物語』（900年代前半）、『大和物語』（950年ごろ）が代表。『大和物語』には宮廷の恋の話が多く、84段で38番の右近と藤原敦忠の恋が語られる。","poems":[38,43]},{"id":"kayoikon","title":"通い婚","kana":"かよいこん","group":"恋と暮らし","summary":"夫が夜に妻の家へ通う結婚の形。","body":"平安時代の貴族は、男が夜に女の家を訪ね、明け方に帰る形で結婚した。子は母の家で育つことが多い。男が来なくなればそれで関係が終わるので、女の側の歌には「いつまで続くか」という不安がよく出る。54番は、夫が通い始めたころの喜びと不安の歌。","poems":[54,43,50]},{"id":"kinuginu","title":"後朝の歌","kana":"きぬぎぬのうた","group":"恋と暮らし","summary":"一夜をともにした翌朝に男が女へ贈る歌。","body":"重ねて寝た二人の衣を、朝それぞれに着て別れることから「きぬぎぬ」という。男は家に帰るとすぐ使いを出して歌を贈るのが礼儀で、早く届くほど誠意があるとされた。50番は詞書から後朝の歌と分かり、43番もそう読まれることが多い。","poems":[50,43]},{"id":"fumi","title":"恋の文と和歌","kana":"こいのふみとわか","group":"恋と暮らし","summary":"恋は歌のやりとりで始まり、進む。","body":"貴族の女性は顔を見せないので、男は噂を聞いて歌を贈り、女やその家の女房が返歌で応じた。歌のうまさと紙や筆跡の趣味が、相手を知る手がかりだった。冷たくされた男が大げさに嘆いて同情を誘う45番のような歌も、このやりとりの中で詠まれた。","poems":[45]},{"id":"nyobo","title":"女房","kana":"にょうぼう","group":"恋と暮らし","summary":"宮中や貴族の家に仕えた女性。","body":"天皇の后や貴族の娘に仕え、身の回りの世話や教育、歌のやりとりの相手をした。本名は残らず、父や夫の官職から呼び名が付くことが多い（右近は父が右近衛少将、紫式部は父の式部丞と『源氏物語』の紫の上から）。紫式部や清少納言など、平安の女性文学の書き手の多くが女房だった。","poems":[38,57]},{"id":"kanni","title":"官位と官職","kana":"かんいとかんしょく","group":"制度と政治","summary":"作者名に付く官職名の読み方と順位。","body":"朝廷の位は上から太政大臣（だいじょうだいじん）、左大臣、右大臣、内大臣、大納言（だいなごん）、中納言（ちゅうなごん）、参議（さんぎ）と続き、ここまでが公卿（くぎょう）と呼ばれる国政の中心。「権」（ごん）は定員外の仮の官で、権中納言は中納言に準じる。43番の権中納言敦忠がその例。摂政・関白は天皇に代わって政治をとる役で、45番の謙徳公（藤原伊尹）は摂政・太政大臣まで上った。","poems":[43,45]},{"id":"sekkan","title":"摂関政治と藤原北家","kana":"せっかんせいじとふじわらほっけ","group":"制度と政治","summary":"藤原氏が天皇の母方の親族として政治を握った仕組み。","body":"藤原氏は娘を天皇の后にし、生まれた皇子が天皇になると、祖父や伯父として摂政・関白になって政治をとった。900年代後半から1000年代前半が最盛期で、頂点は藤原道長（966年〜1027年）。百人一首には一族の歌が多く、45番伊尹と50番義孝は父子、54番の作者は道長の兄道隆の妻。","poems":[45,50,54]},{"id":"kokyu","title":"後宮","kana":"こうきゅう","group":"制度と政治","summary":"天皇の妻たちと、仕える女房の世界。","body":"天皇の妻には中宮（ちゅうぐう）・皇后・女御（にょうご）・更衣（こうい）の別があり、それぞれに女房が仕えた。一条天皇（在位986年〜1011年）のときは、道隆の娘の定子（ていし）に清少納言が、道長の娘の彰子（しょうし）に紫式部が仕え、二つのサロンが張り合った。54番と57番はこの二つの家の歌。","poems":[54,57]},{"id":"insei","title":"院政と上皇","kana":"いんせいとじょうこう","group":"制度と政治","summary":"位を譲った上皇が実権を握る政治。","body":"1086年に白河天皇が位を譲って上皇（院）となり、そのまま政治を動かしたのが始まり。天皇より上皇の方が力を持つため、父子や兄弟の間で争いが起きやすかった。崇徳院（77番）は、父の鳥羽上皇に位を譲らされ、実権を持てなかった。","poems":[77]},{"id":"hogen","title":"保元の乱と崇徳院の怨霊","kana":"ほうげんのらんとすとくいんのおんりょう","group":"制度と政治","summary":"1156年の皇位をめぐる争いと、その後の怨霊伝説。","body":"鳥羽法皇が亡くなった1156年、崇徳上皇と弟の後白河天皇が対立し、それぞれに藤原氏・平氏・源氏が付いて戦った。崇徳方は敗れ、上皇は讃岐（今の香川県）に流されて1164年に亡くなった。のちに都で災いが続くと崇徳院の怨霊と恐れられ、『保元物語』や上田秋成『雨月物語』の「白峯」（1776年）に描かれた。1868年に明治天皇が京都に白峯神宮を建てて霊を迎えた。","poems":[77]}];
+const SEED = {"learning":[38,43,57,50,54,77,45],"dates":{"38":"2026-11-20","43":"2026-11-21","57":"2026-11-21","50":"2026-11-21","54":"2026-11-23"},"note":""};
+
+const byNo = Object.fromEntries(POEMS.map(p=>[p.no,p]));
+const glo = Object.fromEntries(GLOSSARY.map(g=>[g.id,g]));
+const LV = ["まだ","練習中","覚えた"];
+const KEY = "hyakunin-oboe-v1";
+const DAY = 86400000;
+const INTERVAL = [0, 0, 1, 3, 7, 21]; // box 1..5 → 日数
+
+/* ---------- 状態 ---------- */
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.poems) return s; }catch(e){}
+  const s = {poems:{}, order:[], log:[]};
+  (SEED.learning||[]).forEach((no,i)=>{
+    s.poems[no] = {level:1, box:1, due:0, ok:0, ng:0, since:SEED.dates?.[no]||""};
+    s.order.push(no);
+  });
+  return s;
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); renderHdr(); }
+function st(no){ return S.poems[no] || {level:0, box:0, due:0, ok:0, ng:0}; }
+function setLevel(no, lv){
+  const p = S.poems[no] || {box:0,due:0,ok:0,ng:0};
+  p.level = lv;
+  if(lv>=1 && !S.order.includes(no)){ S.order.push(no); p.since = today(); }
+  if(lv===0){ S.order = S.order.filter(n=>n!==no); }
+  if(lv===2 && p.box<4){ p.box=4; p.due=Date.now()+INTERVAL[4]*DAY; }
+  if(lv===1 && !p.box){ p.box=1; p.due=0; }
+  S.poems[no]=p; save();
+}
+function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function grade(no, g){ // g: 0 まだ 1 あいまい 2 言えた
+  const p = S.poems[no] || {level:1,box:1,due:0,ok:0,ng:0,since:today()};
+  if(!S.order.includes(no)){ S.order.push(no); p.since = p.since||today(); }
+  if(p.level===0) p.level=1;
+  if(g===2){ p.box=Math.min(5,(p.box||1)+1); p.ok++; }
+  else if(g===1){ p.box=Math.max(1,p.box||1); }
+  else { p.box=1; p.ng++; }
+  p.due = Date.now() + (g===1 ? DAY : INTERVAL[p.box]*DAY);
+  const before = p.level;
+  if(p.box>=4) p.level=2; else if(p.level===2 && g===0) p.level=1;
+  S.poems[no]=p;
+  S.log.push({no, g, t:Date.now()});
+  save();
+  return before!==p.level ? p.level : null;
+}
+function counts(){
+  const c=[0,0,0]; POEMS.forEach(p=>c[st(p.no).level]++); return c;
+}
+function dueList(){
+  const now=Date.now();
+  return POEMS.filter(p=>st(p.no).level>=1 && st(p.no).due<=now).map(p=>p.no);
+}
+
+/* ---------- 小道具 ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ku = p=>[...p.kami.split(/\s+/),...p.shimo.split(/\s+/)].filter(Boolean);
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang="ja-JP"; u.rate=.7;
+  speechSynthesis.speak(u);
+}
+function wakaHTML(p, withKana=true){
+  const k=s=>s.split(/\s+/).map(x=>`<span class="ku">${esc(x)}</span>`).join("");
+  return `<div class="waka"><div>${k(p.kami)}</div><div class="shimo">${k(p.shimo)}</div></div>`+
+    (withKana?`<div class="kana">${esc(p.kana)}</div>`:"");
+}
+function posClass(p){
+  if(/^名詞|代名詞/.test(p)) return "p-noun";
+  if(/^補助動詞|^動詞/.test(p)) return "p-verb";
+  if(/^助動詞/.test(p)) return "p-aux";
+  if(/助詞/.test(p)) return "p-part";
+  if(/^形容詞|^形容動詞/.test(p)) return "p-adj";
+  if(/^副詞|^連体詞|^感動詞|^接続詞/.test(p)) return "p-adv";
+  return "p-other";
+}
+function renderHdr(){
+  const c=counts(); const d=dueList().length;
+  $("#hdrStat").textContent = `覚えた${c[2]}・練習中${c[1]}` + (d?`・復習${d}`:"");
+}
+
+/* ---------- 画面の切り替え ---------- */
+let view="practice";
+function go(v, arg){
+  view=v;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  window.scrollTo(0,0);
+  ({practice:vPractice, list:vList, timeline:vTimeline, glossary:vGlossary, record:vRecord, poem:vPoem})[v](arg);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---------- 練習 ---------- */
+let Q = {deck:"due", mode:"recall", queue:[], i:0, stage:0, hint:0, done:0};
+function deckNos(deck){
+  if(deck==="due") return dueList();
+  if(deck==="learning") return POEMS.filter(p=>st(p.no).level===1).map(p=>p.no);
+  if(deck==="learned") return POEMS.filter(p=>st(p.no).level===2).map(p=>p.no);
+  if(deck==="mine") return POEMS.filter(p=>st(p.no).level>=1).map(p=>p.no);
+  if(deck==="new") return POEMS.filter(p=>st(p.no).level===0).map(p=>p.no);
+  return POEMS.map(p=>p.no);
+}
+function vPractice(){
+  const decks=[["due","きょうの復習"],["learning","練習中"],["learned","覚えた"],["mine","覚えた＋練習中"],["new","新しい歌"],["all","入っている歌ぜんぶ"]];
+  const modes=[["recall","訳から思い出す"],["order","句を並べる"],["write","書いてみる"]];
+  const n = deckNos(Q.deck).length;
+  $("#main").innerHTML = `
+  <div class="card sans">
+    <div class="small muted">どの歌で</div>
+    <div class="row" style="margin:4px 0 12px">${decks.map(([k,l])=>`<button class="btn ${Q.deck===k?"on":""}" data-deck="${k}">${l}<span class="muted"> ${deckNos(k).length}</span></button>`).join("")}</div>
+    <div class="small muted">どうやって</div>
+    <div class="row" style="margin:4px 0 14px">${modes.map(([k,l])=>`<button class="btn ${Q.mode===k?"on":""}" data-mode="${k}">${l}</button>`).join("")}</div>
+    <div class="small muted" style="margin-bottom:10px">${({recall:"現代語訳だけを見て、歌を声に出して言ってみる。ヒントは作者、決まり字、初句の順。言えたかは自分でつける。",order:"現代語訳を見て、ばらばらの句から正しい順に選ぶ。ほかの歌の句がまざっている。",write:"現代語訳を見て、歌をひらがなか漢字で打つ。合っている字と違う字を色で見せる。"})[Q.mode]}</div>
+    <button class="btn primary" id="start" ${n?"":"disabled"}>はじめる（${n}首）</button>
+    ${Q.deck==="due"&&!n?`<span class="small muted">　きょうの復習は済んでいます。ほかの組を選んでください。</span>`:""}
+  </div>
+  <div id="quiz"></div>`;
+  document.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{Q.deck=b.dataset.deck;vPractice()});
+  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{Q.mode=b.dataset.mode;vPractice()});
+  $("#start").onclick=()=>{
+    let nos=deckNos(Q.deck);
+    if(Q.deck==="new"||Q.deck==="all") nos=shuffle(nos).slice(0,10); else nos=shuffle(nos);
+    Q.queue=nos; Q.i=0; Q.done=0; nextQ();
+  };
+}
+function nextQ(){
+  Q.stage=0; Q.hint=0;
+  if(Q.i>=Q.queue.length){
+    $("#quiz").innerHTML=`<div class="card"><h2>おつかれさまでした</h2><p class="sans">${Q.done}首やりました。${dueList().length?`きょうの復習がまだ ${dueList().length}首あります。`:""}</p><button class="btn" onclick="go('practice')">練習の最初へ</button></div>`;
+    return;
+  }
+  ({recall:qRecall, order:qOrder, write:qWrite})[Q.mode](byNo[Q.queue[Q.i]]);
+  $("#quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function qHead(p){
+  return `<div class="row sans small muted" style="justify-content:space-between"><span>${Q.i+1} / ${Q.queue.length}　<span class="pill">${esc(p.category)}</span></span><span class="pill st${st(p.no).level}">${LV[st(p.no).level]}</span></div>
+  <div class="big-trans">${esc(p.translation)}</div>`;
+}
+function hintHTML(p){
+  const h=[];
+  if(Q.hint>=1) h.push(`作者：${esc(p.author)}（${esc(p.authorKana)}）`);
+  if(Q.hint>=2) h.push(`決まり字：「${esc(p.kimariji)}」`);
+  if(Q.hint>=3) h.push(`初句：${esc(ku(p)[0])}`);
+  return h.map(x=>`<div class="hint sans">${x}</div>`).join("");
+}
+function gradeHTML(){
+  return `<div class="grade sans"><button class="g0" data-g="0">言えなかった</button><button class="g1" data-g="1">あいまい</button><button class="g2" data-g="2">言えた</button></div>`;
+}
+function bindGrade(p){
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    const up=grade(p.no, +b.dataset.g); Q.done++; Q.i++;
+    if(up===2) toast(`${p.no}番を「覚えた」に上げました`);
+    nextQ();
+  });
+}
+function qRecall(p){
+  const box=$("#quiz");
+  const draw=()=>{
+    box.innerHTML=`<div class="card quizbox">${qHead(p)}
+      ${Q.stage===0?`${hintHTML(p)}
+        <div class="row" style="margin-top:14px"><button class="btn" id="hint" ${Q.hint>=3?"disabled":""}>ヒント</button><button class="btn teal" id="show">答えを見る</button></div>`
+      :`<div style="margin-top:10px">${wakaHTML(p)}</div>
+        <div class="row" style="margin-top:6px"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">この歌のくわしく</button></div>
+        ${gradeHTML()}`}
+    </div>`;
+    if(Q.stage===0){ $("#hint").onclick=()=>{Q.hint++;draw()}; $("#show").onclick=()=>{Q.stage=1;draw()}; }
+    else { $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no); bindGrade(p); }
+  };
+  draw();
+}
+function qOrder(p){
+  const right=ku(p);
+  const others=shuffle(POEMS.filter(x=>x.no!==p.no)).slice(0,3).map(x=>ku(x)[Math.random()*5|0]);
+  const pool=shuffle([...right.map((t,i)=>({t,i})), ...others.map(t=>({t,i:-1}))]);
+  let pos=0, miss=0;
+  const box=$("#quiz");
+  box.innerHTML=`<div class="card quizbox">${qHead(p)}
+    <div class="slots">${right.map((_,i)=>`<div class="slot" id="sl${i}"></div>`).join("")}</div>
+    <div class="choices">${pool.map((c,k)=>`<button class="choice" data-k="${k}">${esc(c.t)}</button>`).join("")}</div>
+    <div id="after"></div></div>`;
+  box.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
+    const c=pool[+b.dataset.k];
+    if(c.i===pos || (c.t===right[pos])){
+      $("#sl"+pos).textContent=c.t; $("#sl"+pos).classList.add("ok"); b.classList.add("used"); pos++;
+      if(pos===right.length){
+        const g = miss===0?2:(miss<=2?1:0);
+        $("#after").innerHTML=`<div class="kana" style="margin-top:8px">${esc(p.kana)}　<button class="speak" id="sp">読み上げ</button> <button class="speak" id="det">くわしく</button></div>
+          <p class="sans small">${miss?`まちがい ${miss}回。`:"まちがいなし。"}つけ方は変えられます。</p>${gradeHTML()}`;
+        $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
+        document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
+        bindGrade(p);
+      }
+    } else { miss++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
+  });
+}
+function toHira(s){ return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)); }
+function norm(s){ return toHira(String(s)).replace(/[\s　、。,.・「」]/g,""); }
+function lcs(a,b){
+  const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Uint16Array(n+1));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  const hit=new Array(n).fill(false); let i=m,j=n;
+  while(i&&j){ if(a[i-1]===b[j-1]){hit[j-1]=true;i--;j--;} else if(d[i-1][j]>=d[i][j-1]) i--; else j--; }
+  return {len:d[m][n], hit};
+}
+function qWrite(p){
+  const box=$("#quiz");
+  box.innerHTML=`<div class="card quizbox">${qHead(p)}${hintHTML(p)}
+    <textarea id="ans" placeholder="ひらがなでも漢字まじりでも"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="hint" ${Q.hint>=3?"disabled":""}>ヒント</button><button class="btn teal" id="chk">答え合わせ</button></div>
+    <div id="after"></div></div>`;
+  $("#hint").onclick=()=>{ const v=$("#ans").value; Q.hint++; qWrite(p); $("#ans").value=v; };
+  $("#chk").onclick=()=>{
+    const a=norm($("#ans").value);
+    const cands=[p.yomi,p.kana,p.kami+p.shimo].map(norm);
+    let best=null;
+    cands.forEach(c=>{ const r=lcs(a,c); const score=r.len/Math.max(c.length,a.length||1); if(!best||score>best.score) best={c,r,score}; });
+    const diff=[...best.c].map((ch,k)=>`<span class="${best.r.hit[k]?"ok":"ng"}">${esc(ch)}</span>`).join("");
+    const pct=Math.round(best.score*100);
+    const g = pct>=95?2:(pct>=70?1:0);
+    $("#after").innerHTML=`<p class="sans small" style="margin-top:12px">合っている字 ${pct}%（赤い字が抜けたところか違うところ）</p>
+      <div class="diff" style="font-size:18px">${diff}</div>
+      <div style="margin-top:10px">${wakaHTML(p)}</div>
+      <div class="row"><button class="speak" id="sp">読み上げ</button><button class="speak" id="det">くわしく</button></div>${gradeHTML()}`;
+    $("#sp").onclick=()=>speak(p.yomi); $("#det").onclick=()=>openPoem(p.no);
+    document.querySelector(`[data-g="${g}"]`).style.outline="3px solid var(--gold)";
+    bindGrade(p);
+  };
+}
+
+/* ---------- 百首の一覧 ---------- */
+let L={f:-1,q:""};
+function vList(){
+  $("#main").innerHTML=`<div class="card sans">
+    <input type="search" id="q" placeholder="歌の言葉・作者・番号で探す" value="${esc(L.q)}">
+    <div class="row" style="margin-top:10px">${[[-1,"ぜんぶ"],[2,"覚えた"],[1,"練習中"],[0,"まだ"]].map(([k,l])=>`<button class="btn ${L.f===k?"on":""}" data-f="${k}">${k>=0?`<span class="dot d${k}"></span>`:""}${l}</button>`).join("")}</div>
+  </div><div class="grid" id="grid"></div>`;
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{L.f=+b.dataset.f;vList()});
+  $("#q").oninput=e=>{L.q=e.target.value;drawGrid()};
+  drawGrid();
+}
+function drawGrid(){
+  const q=norm(L.q);
+  const list=POEMS.filter(p=>(L.f<0||st(p.no).level===L.f) && (!q || String(p.no)===q || norm(p.kami+p.shimo+p.kana+p.author+p.authorKana).includes(q)));
+  $("#grid").innerHTML=list.map(p=>`<button class="tile l${st(p.no).level}" data-no="${p.no}"><div class="no">${p.no}</div><div class="first">${esc(ku(p)[0])}</div><div class="au">${esc(p.author)}</div></button>`).join("")||`<p class="muted sans">見つかりません</p>`;
+  document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>go("poem",+b.dataset.no));
+}
+
+/* ---------- 一首のくわしく ---------- */
+let back="list";
+function openPoem(no){ back=view; go("poem",no); }
+function vPoem(no){
+  const p=byNo[no]; if(!p) return;
+  const s=st(no);
+  const idx=POEMS.indexOf(p), prevNo=POEMS[idx-1]?.no, nextNo=POEMS[idx+1]?.no;
+  $("#main").innerHTML=`
+  <button class="back sans" id="bk">← もどる</button>
+  <div class="card">
+    <div class="row sans small muted" style="justify-content:space-between"><span>${p.no}番　${esc(p.category)}　決まり字「${esc(p.kimariji)}」</span>
+      <span><button class="speak" id="sp">読み上げ</button></span></div>
+    <div style="margin:6px 0 2px">${wakaHTML(p)}</div>
+    <div class="sans" style="margin-top:6px">${esc(p.author)}<span class="muted small">（${esc(p.authorKana)}）　${esc(p.years)}・${esc(p.era)}</span></div>
+    <div class="lvl sans" style="margin-top:14px">${LV.map((l,i)=>`<button class="l${i} ${s.level===i?"on":""}" data-lv="${i}">${l}</button>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h3>現代語訳</h3><div class="trans">${esc(p.translation)}</div>
+    <h3>品詞分解</h3>
+    <div class="tokens">${(p.words||[]).map((w,k)=>`<button class="tok ${posClass(w.p)}" data-k="${k}">${esc(w.t)}</button>`).join("")}</div>
+    <div class="legend sans"><span style="--c:#8aa1b1">名詞</span><span style="--c:#c0504d">動詞</span><span style="--c:#8064a2">形容詞</span><span style="--c:#d9a441">助動詞</span><span style="--c:#9bbb59">助詞</span><span style="--c:#4bacc6">副詞ほか</span></div>
+    <div class="tokinfo sans" id="ti">語を押すと、品詞と意味が出ます。</div>
+    <div class="small" style="margin-top:8px"><button class="speak" id="alltok">全部を表で見る</button></div>
+    <div id="toktable"></div>
+    ${p.grammar?`<h3>文法の要点</h3><div>${esc(p.grammar)}</div>`:""}
+  </div>
+  <div class="card">
+    <h3>作者</h3><div>${esc(p.authorBio)}</div>
+    <h3>出典と詞書</h3><div>${esc(p.source)}${p.kotobagaki?`<div class="muted small">詞書：${esc(p.kotobagaki)}</div>`:""}</div>
+    <h3>背景と読みどころ</h3><div>${esc(p.background)}</div>
+    ${(p.techniques||[]).length?`<h3>技法</h3><ul class="plain">${p.techniques.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+    ${(p.culture||[]).filter(id=>glo[id]).length?`<h3>当時の文化と制度</h3><div>${p.culture.filter(id=>glo[id]).map(id=>`<button class="chip" data-g="${id}">${esc(glo[id].title)}</button>`).join("")}</div>`:""}
+    ${(p.links||[]).filter(l=>byNo[l.no]).length?`<h3>つながる歌</h3>${p.links.filter(l=>byNo[l.no]).map(l=>`<div style="margin:4px 0"><button class="chip" data-no="${l.no}"><span class="dot d${st(l.no).level}"></span>${l.no} ${esc(byNo[l.no].author)}「${esc(ku(byNo[l.no])[0])}」</button><span class="small">${esc(l.why)}</span></div>`).join("")}`:""}
+    ${p.trivia?`<h3>覚える手がかり</h3><div>${esc(p.trivia)}</div>`:""}
+  </div>
+  <div class="row sans" style="justify-content:space-between">
+    <button class="btn" ${prevNo?"":"disabled"} id="prev">← ${prevNo?prevNo+"番":""}</button>
+    <button class="btn" ${nextNo?"":"disabled"} id="next">${nextNo?nextNo+"番":""} →</button>
+  </div>`;
+  $("#bk").onclick=()=>go(back==="poem"?"list":back);
+  $("#sp").onclick=()=>speak(p.yomi);
+  $("#prev").onclick=()=>prevNo&&go("poem",prevNo); $("#next").onclick=()=>nextNo&&go("poem",nextNo);
+  document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{setLevel(no,+b.dataset.lv);vPoem(no)});
+  document.querySelectorAll(".tok").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".tok").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+    const w=p.words[+b.dataset.k];
+    $("#ti").innerHTML=`<b>${esc(w.t)}</b>　${esc(w.p)}${w.n?`<div>${esc(w.n)}</div>`:""}`;
+  });
+  $("#alltok").onclick=()=>{
+    const t=$("#toktable");
+    t.innerHTML=t.innerHTML?"":`<div class="sans small" style="margin-top:8px">${p.words.map(w=>`<div style="padding:3px 0;border-bottom:1px solid var(--line)"><b>${esc(w.t)}</b>　${esc(w.p)}${w.n?`<span class="muted">　${esc(w.n)}</span>`:""}</div>`).join("")}</div>`;
+  };
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>openGlo(b.dataset.g));
+  document.querySelectorAll(".chip[data-no]").forEach(b=>b.onclick=()=>go("poem",+b.dataset.no));
+}
+
+/* ---------- 年表 ---------- */
+function vTimeline(){
+  const eras=["飛鳥","奈良","平安前期","平安中期","平安後期","鎌倉初期"];
+  const sorted=[...POEMS].sort((a,b)=>(a.eraYear||0)-(b.eraYear||0)||a.no-b.no);
+  $("#main").innerHTML=`<div class="card sans small muted">作者を活躍したころの順に並べました。点の色は覚え具合。押すとその歌へ。</div>`+
+    eras.map(e=>{
+      const ps=sorted.filter(p=>p.era===e); if(!ps.length) return "";
+      return `<div class="era">${e}</div><div class="tl">${ps.map(p=>`<button data-no="${p.no}"><span class="yr">${p.eraYear}年ごろ</span><span class="dot d${st(p.no).level}"></span>${esc(p.author)} <span class="muted small">${p.no}「${esc(ku(p)[0])}」</span></button>`).join("")}</div>`;
+    }).join("");
+  document.querySelectorAll(".tl button").forEach(b=>b.onclick=()=>openPoem(+b.dataset.no));
+}
+
+/* ---------- 文化と制度 ---------- */
+function vGlossary(){
+  const groups=[...new Set(GLOSSARY.map(g=>g.group))];
+  $("#main").innerHTML=groups.map(gr=>`<div class="card"><h2>${esc(gr)}</h2>${GLOSSARY.filter(g=>g.group===gr).map(g=>`<button class="chip" data-g="${g.id}">${esc(g.title)}</button>`).join("")}</div>`).join("");
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>openGlo(b.dataset.g));
+}
+function openGlo(id){
+  const g=glo[id]; if(!g) return;
+  $("#sheet").innerHTML=`<button class="close" onclick="closeModal()">×</button>
+    <h2>${esc(g.title)} <span class="muted small sans">${esc(g.kana||"")}</span></h2>
+    <div class="sans small muted">${esc(g.summary)}</div>
+    <p>${esc(g.body)}</p>
+    ${(g.poems||[]).filter(n=>byNo[n]).length?`<h3>この語がわかる歌</h3>${g.poems.filter(n=>byNo[n]).map(n=>`<button class="chip" data-pno="${n}"><span class="dot d${st(n).level}"></span>${n} ${esc(byNo[n].author)}「${esc(ku(byNo[n])[0])}」</button>`).join("")}`:""}`;
+  $("#modal").classList.add("on");
+  document.querySelectorAll("[data-pno]").forEach(b=>b.onclick=()=>{closeModal();openPoem(+b.dataset.pno)});
+}
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").onclick=e=>{ if(e.target.id==="modal") closeModal(); };
+
+/* ---------- 記録 ---------- */
+function vRecord(){
+  const c=counts();
+  const recent=S.log.slice(-200);
+  const days=new Set(recent.map(l=>new Date(l.t).toDateString())).size;
+  $("#main").innerHTML=`
+  <div class="card sans">
+    <h2>百首のうち</h2>
+    <div class="bar"><i style="width:${c[2]}%;background:var(--s2)"></i><i style="width:${c[1]}%;background:var(--s1)"></i></div>
+    <div class="row small" style="margin-top:6px"><span><span class="dot d2"></span>覚えた ${c[2]}</span><span><span class="dot d1"></span>練習中 ${c[1]}</span><span><span class="dot d0"></span>まだ ${c[0]}</span></div>
+    <p class="small muted">練習で「言えた」が日をあけて3回続くと「覚えた」に上がります。「言えなかった」で練習中に戻ります。一首のページから手で変えることもできます。これまでの練習 ${S.log.length}回・${days}日。</p>
+  </div>
+  <div class="card">
+    <h2>覚えはじめた順</h2>
+    ${S.order.length?S.order.map((no,i)=>{const p=byNo[no];if(!p)return"";const s=st(no);return `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="sans small muted">${i+1}首目</span>　<button class="chip" data-no="${no}"><span class="dot d${s.level}"></span>${no} ${esc(p.author)}</button><span class="small">${esc(ku(p)[0])}</span> <span class="sans small muted">${esc(s.since||"")}${s.ok||s.ng?`　言えた${s.ok}・言えなかった${s.ng}`:""}</span></div>`}).join(""):`<p class="muted sans">まだありません</p>`}
+    ${SEED.note?`<p class="small muted sans">${esc(SEED.note)}</p>`:""}
+  </div>
+  <div class="card sans">
+    <h2>記録の保存</h2>
+    <p class="small muted">記録はこのブラウザの中にだけ保存されます。別の端末へ移すときは、書き出した文字を向こうの「読み込む」に貼ってください。</p>
+    <div class="row"><button class="btn" id="ex">書き出す</button><button class="btn" id="im">読み込む</button><button class="btn" id="rs">最初の状態に戻す</button></div>
+    <textarea id="io" style="margin-top:10px;display:none"></textarea>
+    <div id="iomsg" class="small"></div>
+  </div>`;
+  document.querySelectorAll(".chip[data-no]").forEach(b=>b.onclick=()=>openPoem(+b.dataset.no));
+  const io=$("#io");
+  $("#ex").onclick=()=>{io.style.display="block";io.value=JSON.stringify(S);io.select();$("#iomsg").textContent="選択した文字をコピーしてください。";};
+  $("#im").onclick=()=>{
+    if(io.style.display!=="block"){io.style.display="block";io.value="";$("#iomsg").textContent="書き出した文字を貼ってから、もう一度「読み込む」を押してください。";return;}
+    try{const s=JSON.parse(io.value); if(!s.poems) throw 0; S=s; save(); vRecord(); toast("読み込みました");}catch(e){$("#iomsg").textContent="読み込めませんでした。文字が全部貼れているか確かめてください。";}
+  };
+  $("#rs").onclick=()=>{
+    if($("#rs").dataset.sure){ localStorage.removeItem(KEY); S=load(); save(); vRecord(); toast("最初の状態に戻しました"); }
+    else { $("#rs").dataset.sure=1; $("#rs").textContent="もう一度押すと消えます"; }
+  };
+}
+
+/* ---------- お知らせ ---------- */
+function toast(msg){
+  const t=document.createElement("div");
+  t.textContent=msg; t.className="sans";
+  t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99";
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
+}
+
+renderHdr();
+go("practice");
+</script>
+</body>
+</html>
