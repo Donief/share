@@ -368,8 +368,9 @@ function vPoem(no, box){
   <div class="row sans" style="justify-content:space-between;${inSheet?"display:none":""}">
     <button class="btn" ${prevNo?"":"disabled"} id="prev">← ${prevNo?prevNo+"番":""}</button>
     <button class="btn" ${nextNo?"":"disabled"} id="next">${nextNo?nextNo+"番":""} →</button>
-  </div>`;
-  q("#bk").onclick=()=>inSheet?closeModal():go(back==="poem"?"list":back);
+  </div>
+  <button class="btn sans" id="bk2" style="display:block;width:100%;margin-top:14px;padding:12px 16px">閉じる</button>`;
+  q("#bk").onclick=q("#bk2").onclick=()=>inSheet?closeModal():go(back==="poem"?"list":back);
   q("#sp").onclick=()=>speak(p.yomi);
   q("#prev").onclick=()=>prevNo&&go("poem",prevNo); q("#next").onclick=()=>nextNo&&go("poem",nextNo);
   qa("[data-lv]").forEach(b=>b.onclick=()=>{setLevel(no,+b.dataset.lv);vPoem(no,inSheet?box:undefined)});
