@@ -206,7 +206,6 @@ footer a{color:#fff}
 
 <footer class="band"><div class="in">
   <div><b>常世未来財団</b><br>Tokoyo Futures Foundation<br>長く生きることを、生きる価値のあるものに。<br>連絡先　info@tokoyo-futures.org</div>
-  <div>見本にしたもの：NISTEP 第12回科学技術予測調査（総合報告書・ビジョニング・2050未来シナリオ）とそのサイト、英国政府科学局 The Futures Toolkit（2024）、Hurtado「Envisioning postmortal futures」（Mortality, 2024）。ここにある望む姿・世界・場面は仮説で、調査の結果ではありません。</div>
 </div></footer>
 
 <script>
@@ -331,7 +330,7 @@ function drawScenes(){
   $('fWorld').innerHTML=chip('world','all','すべての世界')+W4.map(w=>chip('world',w.id,w.t)).join('');
   document.querySelectorAll('#fDoor button,#fWorld button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;drawScenes()});
   const list=SC.filter(s=>(st.door==='all'||s.door===st.door)&&(st.world==='all'||s.w===st.world));
-  $('count').textContent=`${list.length}枚（全${SC.length}枚。NISTEPは100枚。財団は20枚ほどから始める案）`;
+  $('count').textContent=`${list.length}枚`;
   $('sceneGrid').innerHTML=list.length?list.map(card).join(''):'<p class="muted">この組み合わせの場面は、まだありません。描く会で足していきます。</p>';
 }
 
