@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>長寿の未来図 仮説サイト</title>
+<meta name="claude:search" content="長く生きる未来を、望む姿と2050年の四つの世界、未来の場面のカードで見せる財団のサイトのたたき。海図のような絵の島を押すと世界が開き、場面を入口と世界で絞り込める。報告書の目次と参加の案内もある。ビジョニングとシナリオの未来洞察サイトの試作。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a foundation's public face, still a draft
+   IDEA a sea chart toward 常世 (the land beyond the sea): you sail from today to four islands, the four worlds of 2050
+   PICTURE a night-sea chart with four islands placed on the two axes, a small boat at "today"; islands open their world
+   COLOUR ground white / night sea #0E3A52, ink #16272F, indigo #165E83, yamabuki #F8B500 as the one accent
+   TYPE Shippori Mincho B1 for titles (the logo face), Zen Kaku Gothic New for text
+   LAYOUT laptop: chart full width under a quiet title strip, nav one line; phone: title, chart, then buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2233);--ink:light-dark(#16272F,#e6eef3);--sub:light-dark(#5B6770,#9fb3c0);--ai:light-dark(#165E83,#7fbfe0);--night:#0E3A52;--yam:#F8B500;--yamt:light-dark(#9C6B00,#F8B500);--rule:light-dark(#C9D3D9,#24475c);--mist:light-dark(#F2F5F7,#0f2d40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0}
+a{color:var(--ai)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo small{font:500 12px "Zen Kaku Gothic New";color:var(--sub);margin-left:8px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 9px;border-radius:4px;white-space:nowrap}
+nav a:hover{background:var(--mist)}
+nav a[aria-current=page]{color:var(--ai);box-shadow:inset 0 -2px 0 var(--yam)}
+.draft{background:var(--mist);color:var(--sub);font-size:13px;text-align:center;padding:6px 16px}
+.view[hidden]{display:none}
+.lead{font-size:clamp(28px,4.4vw,48px);color:var(--ink)}
+.kick{color:var(--ai);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kick::before{content:"";width:9px;height:9px;background:var(--yam)}
+.muted{color:var(--sub)}
+.sea{background:var(--night);color:#e6eef3}
+.sea .in{display:grid;gap:18px}
+.seahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.seahead h1{color:#fff;font-size:clamp(30px,4.6vw,52px);max-width:16em}
+.seahead p{max-width:30em;color:#c9d8e2;margin:0}
+.fig{position:relative;min-height:clamp(340px,46vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.island{cursor:pointer}
+.island:focus{outline:none}
+.island:hover .ring,.island:focus .ring{stroke:var(--yam);stroke-width:2.5}
+svg text{paint-order:stroke;stroke:#0E3A52;stroke-width:4px;font-family:"Zen Kaku Gothic New",sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--yam);border-color:var(--yam);color:#16272F}
+.sea .btn{background:transparent;color:#fff;border-color:#4b7189}
+.sea .btn.main{background:var(--yam);color:#16272F;border-color:var(--yam)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.card .tag{font-size:13px;color:var(--yamt);font-weight:700}
+.card h3{font-size:20px}
+.card p{margin:0}
+.card .q{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);color:var(--ai);font-weight:500}
+.card button.link{all:unset;cursor:pointer;color:var(--ai);font-size:14px}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.ax{font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center}
+.axv{writing-mode:vertical-rl;padding:0 2px}
+.cell{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--bg);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.cell:hover{border-color:var(--ai)}
+.cell[aria-pressed=true]{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
+.cell b{font-family:"Shippori Mincho B1",serif;font-size:19px}
+.cell span{font-size:14px;color:var(--sub);line-height:1.6}
+.detail{border-left:3px solid var(--yam);padding-left:20px;display:grid;gap:14px}
+.detail h3{font-size:clamp(24px,3vw,34px)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times button{font:500 14px "Zen Kaku Gothic New";padding:8px 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.times button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+dl{margin:0;display:grid;gap:10px}
+dt{font-size:13px;color:var(--yamt);font-weight:700}
+dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 14px "Zen Kaku Gothic New";padding:7px 12px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.filters{display:grid;gap:10px;margin-bottom:20px}
+.books{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.book{aspect-ratio:3/4;background:var(--night);color:#e6eef3;border-radius:3px 8px 8px 3px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 6px 0 0 #0a2c3f}
+.book .no{color:var(--yam);font-size:13px;font-weight:700}
+.book h3{color:#fff;font-size:22px}
+.book p{margin:0;font-size:14px;color:#c9d8e2;line-height:1.65}
+.book .st{margin-top:auto;font-size:13px;color:#9fb8c8;border-top:1px solid #2c5670;padding-top:8px}
+textarea{width:100%;min-height:110px;font:16px/1.6 "Zen Kaku Gothic New";padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+label{font-weight:700;display:block;margin-bottom:6px}
+.steps{display:grid;gap:0;border-top:1px solid var(--rule)}
+.steps div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.steps b{color:var(--ai);white-space:nowrap}
+footer{background:var(--night);color:#c9d8e2;font-size:14px}
+footer .in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer b{color:#fff;font-family:"Shippori Mincho B1",serif;font-size:18px}
+footer a{color:#fff}
+@media(max-width:600px){nav{margin-left:0}nav a{font-size:13px;padding:5px 7px}.steps div{grid-template-columns:minmax(0,1fr);gap:2px}.quad .cell span{display:none}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none!important}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+
+<div class="draft">試作（2026年12月）。望む姿・世界・場面はどれも仮説で、まだ誰の声も集めていません。</div>
+<header><div class="in">
+  <a class="logo" href="#top">常世未来財団<small>長寿の未来図</small></a>
+  <nav id="nav">
+    <a href="#top">はじめに</a><a href="#vision">望む未来</a><a href="#worlds">四つの未来</a><a href="#scenes">未来の場面</a><a href="#doors">入口</a><a href="#report">報告書</a><a href="#join">参加する</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-top">
+  <div class="band sea"><div class="in">
+    <div class="seahead">
+      <h1>長く生きられるとしたら、<br>どう生きたいか。</h1>
+      <p>人が望む長寿の姿を集め、2050年にありうる四つの世界を描き分けます。島を押すと、その世界が開きます。</p>
+    </div>
+    <div class="fig" id="chart" aria-label="今日の港から四つの未来の島へ向かう海図"></div>
+    <div class="btns"><a class="btn main" href="#worlds">四つの未来を見る</a><a class="btn" href="#vision">望む未来を見る</a><a class="btn" href="#join">描く会に加わる</a></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <div class="kick">新しい場面</div>
+    <h2 style="font-size:28px;margin-bottom:18px">2050年の暮らしの、ある一場面から</h2>
+    <div class="grid" id="topScenes"></div>
+  </div></div>
+  <div class="band" style="background:var(--mist)"><div class="in two">
+    <div><div class="kick">この調査について</div><h2 style="font-size:28px">描いてから、選ぶ。</h2></div>
+    <div>
+      <p style="margin-top:0">起きてから慌てるのではなく、望む姿（ビジョン）とありうる姿（シナリオ）を先に描き、人が選べるようにします。国の科学技術予測調査では、長寿は望む姿には現れても、シナリオに進むうちに消えていました。財団はその空白を、多くの人の声で埋めていきます。</p>
+      <p>完成品を出すのではなく、骨組みを置き、人を巻き込みながら形にしていきます。2027年4月8日は、その途中の姿を見せる最初の回です。</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-vision" hidden><div class="band"><div class="in two">
+  <div>
+    <div class="kick">望む未来（ビジョン）</div>
+    <h1 class="lead">人は長寿に、何を望むか。</h1>
+    <p>集めた願いを、二つの価値観の軸で束ねます。いまは「挑むか、委ねるか」と「個人か、社会か」で四つに置いた仮説です。声が集まれば、軸ごと入れ替わります。</p>
+    <p class="muted" style="font-size:14px">あなたはどれに近いですか。押すと、この画面の中にだけ残ります。</p>
+    <p id="myPick" style="font-weight:700;color:var(--ai)"></p>
+  </div>
+  <div class="quad" id="visionQuad"></div>
+</div></div></section>
+
+<section class="view" id="v-worlds" hidden><div class="band"><div class="in">
+  <div class="kick">四つの未来（シナリオ）</div>
+  <h1 class="lead" style="margin-bottom:10px">2050年の、四つの世界。</h1>
+  <p class="muted" style="max-width:44em;margin-top:0">順位ではなく、ありうる姿の描き分けです。横は「老化を遅らせる技術が誰に届くか」、縦は「年金・雇用・保険の制度が先回りするか」。一度100年後へ飛んでから、2050年へ戻って考えます。</p>
+  <div class="two" style="margin-top:22px">
+    <div class="quad" id="worldQuad"></div>
+    <div class="detail" id="worldDetail"></div>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-scenes" hidden><div class="band"><div class="in">
+  <div class="kick">未来の場面</div>
+  <h1 class="lead" style="margin-bottom:16px">場面ひとつと、問いひとつ。</h1>
+  <div class="filters"><div class="chips" id="fDoor"></div><div class="chips" id="fWorld"></div></div>
+  <p class="muted" id="count" style="font-size:14px"></p>
+  <div class="grid" id="sceneGrid"></div>
+</div></div></section>
+
+<section class="view" id="v-doors" hidden><div class="band"><div class="in">
+  <div class="kick">入口</div>
+  <h1 class="lead" style="margin-bottom:18px">気になるところから入る。</h1>
+  <div class="grid" id="doorGrid"></div>
+</div></div></section>
+
+<section class="view" id="v-report" hidden><div class="band"><div class="in">
+  <div class="kick">報告書</div>
+  <h1 class="lead" style="margin-bottom:10px">四つの冊子に残す。</h1>
+  <p class="muted" style="max-width:44em;margin-top:0">政策と企業の方には報告書で、ほかの方にはこのサイトの場面と問いで届けます。2027年4月に途中の版を出し、毎年更新します。</p>
+  <div class="books" id="books"></div>
+</div></div></section>
+
+<section class="view" id="v-join" hidden><div class="band"><div class="in two">
+  <div>
+    <div class="kick">参加する</div>
+    <h1 class="lead">描く人になってください。</h1>
+    <p>集めた声は、全部ここに返します。録音と、調査や論文に使うことへの同意は最初にお願いします。</p>
+    <div class="steps">
+      <div><b>聞き取り</b><span>研究、企業、お金を出す方へ。分かれ道を一緒に当てる30分。</span></div>
+      <div><b>描く会</b><span>2027年1月下旬に最初の回。過去を振り返ってから、100年後へ飛んで戻る。</span></div>
+      <div><b>ゼミ</b><span>読み、書き、対話の場を設計する。論述とレポートを財団が束ねる。</span></div>
+      <div><b>アンケート</b><span>広く浅く。準備中です。</span></div>
+      <div><b>ラウンドテーブル</b><span>シナリオの中に見えた機会を、企業や個人の出し手と読む場。</span></div>
+    </div>
+  </div>
+  <form id="voice" style="display:grid;gap:16px;align-content:start;background:var(--mist);padding:22px;border-radius:8px">
+    <h2 style="font-size:24px">試しに、一問だけ。</h2>
+    <div><label for="hope">元気なまま長く生きられるとしたら、何をしたいですか。</label><textarea id="hope"></textarea></div>
+    <div><label for="fear">いちばん怖いことは何ですか。</label><textarea id="fear"></textarea></div>
+    <div class="btns"><button class="btn main" type="submit">この画面に残す</button><button class="btn" type="button" id="clear">消す</button></div>
+    <p class="muted" id="saved" style="margin:0;font-size:14px">たたきなので、どこにも送られません。この画面の中にだけ残ります。</p>
+  </form>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <div><b>常世未来財団</b><br>Tokoyo Futures Foundation<br>長く生きることを、生きる価値のあるものに。<br>連絡先　info@tokoyo-futures.org</div>
+  <div>見本にしたもの：NISTEP 第12回科学技術予測調査（総合報告書・ビジョニング・2050未来シナリオ）とそのサイト、英国政府科学局 The Futures Toolkit（2024）、Hurtado「Envisioning postmortal futures」（Mortality, 2024）。ここにある望む姿・世界・場面は仮説で、調査の結果ではありません。</div>
+</div></footer>
+
+<script>
+{
+const VIS=[
+ {id:'a',x:'挑む',y:'個人',t:'自分で選べる長寿',d:'どこまで生き、どう老いるかを自分で選べる。始めることも、やめることもできる。選ばない人も責められない。'},
+ {id:'b',x:'委ねる',y:'個人',t:'ほどよく老いる',d:'延びるのは寿命より、元気でいられる年月。老いと死を遠ざけすぎず、最後まで自分らしく暮らせる。'},
+ {id:'c',x:'挑む',y:'社会',t:'長く生きる人が社会を厚くする',d:'何度でも学び直し、働き方を変えられる。五つの世代が重なり、知恵と仕事が手渡されていく。'},
+ {id:'d',x:'委ねる',y:'社会',t:'死と記憶がつながる社会',d:'長く生きても、死と弔いが孤立しない。先に逝った人の言葉が、家族や地域に受け継がれる。'}];
+const W4=[
+ {id:'slow',t:'ゆっくり長寿',tech:0,inst:1,s:'劇的な技術は限られるが、長く生きる前提で働き方と年金が組み替わった。',
+  now:'定年の引き上げ、健康寿命を指標にした政策、学び直しの補助。',
+  y2050:'78歳の人が、週3日の仕事と地域の役割を持ち、定期の健診で老化の度合いを測る。',
+  y2126:'寿命はゆるやかに延び続け、120歳の人が珍しくない。人生の区切りは年齢でなく役割で語られる。',
+  issue:'健康の差を制度で埋めるお金を、誰が負担するか。',chance:'地域の役割をつなぐ仕組み、働き方を組み替える道具。'},
+ {id:'century',t:'百年の人生設計',tech:1,inst:1,s:'老化を遅らせる薬が保険で届き、学び直しと二つ目・三つ目の仕事が当たり前になった。',
+  now:'老化を病気として扱うかの議論、加齢の研究への大型の投資。',
+  y2050:'90歳の祖母と30歳の孫が、同じ大学の夜間課程に通う。',
+  y2126:'150年を前提に、三度の職業と二度の家族を持つ人生が設計される。',
+  issue:'人生が長いことに、心と関係が追いつくか。',chance:'長い人生の学び直し、資産を長く運ぶ金融。'},
+ {id:'gap',t:'寿命の格差',tech:0,inst:0,s:'延命の技術は払える人だけに届き、制度は昔のまま。長く生きる人とそうでない人の溝が深まる。',
+  now:'高額な若返りの医療、富裕層向けの長寿クリニック。',
+  y2050:'同い年の二人の「生物学的な年齢」が20歳離れている。',
+  y2126:'生きられる年数そのものが、生まれた家で決まる。',
+  issue:'寿命の差を、公平の問題として扱えるか。',chance:'技術を広く届ける仕組みと、その費用の分け方。'},
+ {id:'long',t:'長すぎる老後',tech:1,inst:0,s:'技術は広く届いたが、年金・相続・定年が追いつかない。世代のあいだの摩擦が大きくなる。',
+  now:'年金の支給年齢の議論、相続の高齢化（老老相続）。',
+  y2050:'親からの相続が、子が80歳になってから届く。',
+  y2126:'五世代が同時に生き、上の世代が資産と席を持ち続ける。',
+  issue:'受け継ぐものを、いつ、どう手渡すか。',chance:'生前に手渡す仕組み、世代をまたぐ住まいと仕事。'}];
+const DOORS=[
+ {id:'body',t:'体と心',q:['どこまで老いを遅らせたいか','元気でいる年月と、生きる年月のどちらを延ばしたいか','老いを止めたら、自分は同じ自分か']},
+ {id:'kin',t:'家族と関係',q:['違う速さで年を取る二人は、一緒にいられるか','五世代が同時に生きる家族は、どう暮らすか','長く生きると、別れは増えるか']},
+ {id:'work',t:'働く・お金',q:['100年働くのは自由か、義務か','資産は何年もつ前提で持つか','受け継ぐものを、いつ手渡すか']},
+ {id:'death',t:'死と記憶',q:['死ねることは、守られるべき自由か','亡くなった人の言葉を、AIで話させてよいか','弔いは長寿で変わるか']},
+ {id:'soc',t:'制度と社会',q:['老化を遅らせる薬を、保険で支えるか','年齢で人を区切る制度は残るか','寿命の差は、公平の問題か']}];
+const SC=[
+ {k:'場面',door:'kin',w:'century',t:'夫婦で違う年の取り方',d:'パートナーは老化を遅らせる薬を飲み、自分は自然に年を取ると決めた。',q:'二人の時間は、どこでずれていくのだろう。'},
+ {k:'場面',door:'work',w:'gap',t:'年齢の二つの数字',d:'履歴書に暦の年齢と生物学的な年齢の両方を書く。',q:'どちらで人を見るのが公平だろう。'},
+ {k:'場面',door:'work',w:'long',t:'80歳で届く相続',d:'親が110歳まで生きる。子が受け継ぐのは、自分が80歳になってから。',q:'受け継ぐものは、いつ手渡せばよいのだろう。'},
+ {k:'場面',door:'death',w:'slow',t:'やめる権利',d:'延命の治療をいつやめるかを、元気なうちに家族と決めておくのが当たり前になった。',q:'やめると決めることは、誰のための自由だろう。'},
+ {k:'途中の課題',door:'soc',w:'century',t:'保険で届けるか',d:'老化を遅らせる薬を、病気の治療と同じように公的な保険で支えるかが国の議論になる。',q:'老いは治すものか、付き合うものか。'},
+ {k:'願い',door:'body',w:'slow',t:'最後まで役に立ちたい',d:'長く生きるなら、誰かの役に立っている実感がほしい。',q:'役に立たない長い時間に、意味はあるか。'},
+ {k:'場面',door:'death',w:'long',t:'法事に来る祖父',d:'亡くなった祖父の言葉を学んだAIが、法事で家族と話す。',q:'それは弔いになるのだろうか。'},
+ {k:'もしも',door:'soc',w:'long',t:'寿命が一気に20年延びる',d:'予測ではない。もし一つの薬で平均寿命が20年延びたら。',q:'最初に困るのは、何だろう。'},
+ {k:'場面',door:'kin',w:'long',t:'五世代の食卓',d:'曾祖母から玄孫まで、五つの世代が正月に同じ食卓を囲む。',q:'家の決めごとは、誰が決めるのだろう。'},
+ {k:'場面',door:'body',w:'gap',t:'若返りのローン',d:'老化を巻き戻す治療を、30年のローンで受ける人が増えた。',q:'若さを借りて返す人生は、豊かだろうか。'},
+ {k:'場面',door:'work',w:'century',t:'三つ目の仕事',d:'60歳で看護師を辞め、70歳から建築を学び直す。',q:'人生のどこで、何度始め直せるだろう。'},
+ {k:'願い',door:'kin',w:'slow',t:'ひとりで老いない',d:'長く生きても、誰かと一緒に老いていきたい。',q:'長い人生で、関係はどう保てばよいだろう。'},
+ {k:'途中の課題',door:'soc',w:'gap',t:'寿命の差の統計',d:'住む地域と所得で、健康でいられる年数の差が年ごとに開くと報じられる。',q:'その差を、誰の責任とするのだろう。'},
+ {k:'場面',door:'body',w:'century',t:'老いを測る朝',d:'毎朝、腕の端末が昨日より老いたか若返ったかを示す。',q:'測れるようになった老いと、どう付き合うか。'},
+ {k:'もしも',door:'death',w:'century',t:'死ななくてよいと言われたら',d:'予測ではない。もし病気と事故のほかには死ななくなったら。',q:'それでも、いつか終わりたいと思うだろうか。'},
+ {k:'場面',door:'soc',w:'slow',t:'年齢のない求人',d:'求人票から年齢の欄が消え、できることと続けたい年数だけを書く。',q:'年齢で区切らない社会は、生きやすいか。'}];
+const wName=id=>W4.find(w=>w.id===id).t, dName=id=>DOORS.find(d=>d.id===id).t;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=s=>`<article class="card"><div class="tag">${esc(s.k)}・${esc(wName(s.w))}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><p class="q">${esc(s.q)}</p></article>`;
+let st={door:'all',world:'all',wsel:'century',time:'y2050'};
+const $=id=>document.getElementById(id);
+
+/* chart */
+const chart=$('chart');
+function drawChart(){
+  const W=chart.clientWidth,H=chart.clientHeight,hz=H*.2,mx=Math.max(70,W*.12),cx=W/2;
+  const pos=w=>({x:w.tech?W-mx-(W-2*mx)*.12:mx+(W-2*mx)*.12,y:w.inst?hz+(H-hz)*.25:hz+(H-hz)*.62});
+  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f44"/><stop offset="1" stop-color="#1c5878"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174b66"/><stop offset="1" stop-color="#0E3A52"/></linearGradient></defs>`;
+  s+=`<rect width="${W}" height="${hz}" fill="url(#sk)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#se)"/>`;
+  s+=`<circle cx="${W*.78}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#F8B500" opacity=".9"/>`;
+  for(let i=1;i<9;i++){const y=hz+(H-hz)*(i/9)**1.4;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2c6585" stroke-width="${.5+i*.08}" stroke-dasharray="${2+i*3} ${6+i*4}" opacity=".7"/>`}
+  const my=hz+(H-hz)*.43;
+  s+=`<line x1="${cx}" x2="${cx}" y1="${hz+8}" y2="${H-8}" stroke="#4b7189" stroke-dasharray="3 5"/><line x1="10" x2="${W-10}" y1="${my}" y2="${my}" stroke="#4b7189" stroke-dasharray="3 5"/>`;
+  const sm=W<560;
+  s+=`<text x="14" y="${my-8}" fill="#9fb8c8" font-size="13">${sm?'技術は一部':'← 技術は一部に'}</text><text x="${W-14}" y="${my-8}" fill="#9fb8c8" font-size="13" text-anchor="end">${sm?'広く':'技術は広く届く →'}</text>`;
+  s+=`<text x="${cx+8}" y="${hz+22}" fill="#9fb8c8" font-size="13">制度は先回り</text><text x="${cx+8}" y="${H-12}" fill="#9fb8c8" font-size="13">制度は後追い</text>`;
+  const bx=cx,by=H-(H-hz)*.13;
+  W4.forEach(w=>{const p=pos(w),r=Math.max(26,Math.min(52,W*.05)),sel=w.id===st.wsel;
+    s+=`<line x1="${bx}" y1="${by-10}" x2="${p.x}" y2="${p.y+r*.3}" stroke="#F8B500" stroke-width="1.2" stroke-dasharray="2 6" opacity="${sel?.9:.35}"/>`;
+    s+=`<g class="island" tabindex="0" role="button" aria-label="${w.t}を開く" data-w="${w.id}">`;
+    s+=`<ellipse class="ring" cx="${p.x}" cy="${p.y+r*.28}" rx="${r*1.5}" ry="${r*.42}" fill="none" stroke="${sel?'#F8B500':'#5d8aa3'}" stroke-width="${sel?2.5:1}"/>`;
+    s+=`<path d="M${p.x-r*1.3},${p.y+r*.28} Q${p.x-r*.7},${p.y-r*.55} ${p.x-r*.1},${p.y-r*.75} Q${p.x+r*.5},${p.y-r*.95} ${p.x+r*1.3},${p.y+r*.28}Z" fill="${w.tech?'#2f7a5c':'#3f6b55'}"/>`;
+    s+=`<path d="M${p.x-r*.1},${p.y-r*.75} Q${p.x+r*.5},${p.y-r*.95} ${p.x+r*1.3},${p.y+r*.28} L${p.x+r*.4},${p.y+r*.28}Z" fill="#1f5a44"/>`;
+    s+=`<path d="M${p.x-r*1.3},${p.y+r*.28} Q${p.x},${p.y+r*.1} ${p.x+r*1.3},${p.y+r*.28}Z" fill="#e9dcb4" opacity=".8"/>`;
+    s+=`<text x="${p.x}" y="${p.y+r*.28+22}" fill="#fff" font-size="${sm?14:16}" font-weight="700" text-anchor="middle">${w.t}</text></g>`});
+  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#e6eef3"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#e6eef3" stroke-width="2"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#F8B500"/></g>`;
+  s+=`<text x="${bx}" y="${by+28}" fill="#c9d8e2" font-size="13" text-anchor="middle">いま（2026年）</text>`;
+  chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  chart.querySelectorAll('.island').forEach(g=>{const go=()=>{st.wsel=g.dataset.w;location.hash='#worlds'};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+const ro=new ResizeObserver(drawChart);ro.observe(chart);
+
+/* vision */
+function quadShell(xl,yl,cells){return `<div></div><div class="ax">${xl[0]}</div><div class="ax">${xl[1]}</div>`+
+  `<div class="ax axv">${yl[0]}</div>${cells[0]}${cells[1]}<div class="ax axv">${yl[1]}</div>${cells[2]}${cells[3]}<div></div><div></div><div></div>`}
+function drawVision(){
+  let pick=null;try{pick=localStorage.getItem('tk-pick')}catch(e){}
+  const c=v=>`<button class="cell" data-v="${v.id}" aria-pressed="${pick===v.id}"><b>${v.t}</b><span>${v.d}</span></button>`;
+  $('visionQuad').innerHTML=quadShell(['挑む','委ねる'],['個人','社会'],VIS.map(c));
+  const p=VIS.find(v=>v.id===pick);$('myPick').textContent=p?`いまのあなた：${p.t}`:'';
+  $('visionQuad').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{try{localStorage.setItem('tk-pick',b.dataset.v)}catch(e){};drawVision()});
+}
+
+/* worlds */
+function drawWorlds(){
+  const order=['slow','century','gap','long'].map(id=>W4.find(w=>w.id===id));
+  const c=w=>`<button class="cell" data-w="${w.id}" aria-pressed="${st.wsel===w.id}"><b>${w.t}</b><span>${w.s}</span></button>`;
+  $('worldQuad').innerHTML=quadShell(['技術は一部','技術は広く'],['制度は先回り','制度は後追い'],order.map(c));
+  $('worldQuad').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{st.wsel=b.dataset.w;drawWorlds();drawChart()});
+  const w=W4.find(x=>x.id===st.wsel),T={now:'いまの兆し',y2050:'2050年の一日',y2126:'100年後'};
+  const rel=SC.filter(s=>s.w===w.id);
+  $('worldDetail').innerHTML=`<div class="kick" style="margin:0">${w.tech?'技術は広く届く':'技術は一部に'}・${w.inst?'制度は先回り':'制度は後追い'}</div><h3>${w.t}</h3><p style="margin:0">${w.s}</p>
+   <div class="times">${Object.keys(T).map(k=>`<button data-t="${k}" aria-pressed="${st.time===k}">${T[k]}</button>`).join('')}</div>
+   <p style="margin:0;font-size:18px;font-weight:500">${w[st.time]}</p>
+   <dl><div><dt>途中の課題</dt><dd>${w.issue}</dd></div><div><dt>見えてくる機会</dt><dd>${w.chance}</dd></div>
+   <div><dt>この世界の場面（${rel.length}）</dt><dd>${rel.map(s=>esc(s.t)).join('、')}　<button class="btn" style="padding:6px 12px;font-size:14px" id="toScenes">場面を見る</button></dd></div></dl>`;
+  $('worldDetail').querySelectorAll('.times button').forEach(b=>b.onclick=()=>{st.time=b.dataset.t;drawWorlds()});
+  $('toScenes').onclick=()=>{st.world=w.id;st.door='all';location.hash='#scenes'};
+}
+
+/* scenes */
+function drawScenes(){
+  const chip=(k,v,l)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${l}</button>`;
+  $('fDoor').innerHTML=chip('door','all','すべての入口')+DOORS.map(d=>chip('door',d.id,d.t)).join('');
+  $('fWorld').innerHTML=chip('world','all','すべての世界')+W4.map(w=>chip('world',w.id,w.t)).join('');
+  document.querySelectorAll('#fDoor button,#fWorld button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;drawScenes()});
+  const list=SC.filter(s=>(st.door==='all'||s.door===st.door)&&(st.world==='all'||s.w===st.world));
+  $('count').textContent=`${list.length}枚（全${SC.length}枚。NISTEPは100枚。財団は20枚ほどから始める案）`;
+  $('sceneGrid').innerHTML=list.length?list.map(card).join(''):'<p class="muted">この組み合わせの場面は、まだありません。描く会で足していきます。</p>';
+}
+
+/* doors */
+function drawDoors(){
+  $('doorGrid').innerHTML=DOORS.map(d=>`<article class="card"><div class="tag">場面 ${SC.filter(s=>s.door===d.id).length}枚</div><h3>${d.t}</h3>${d.q.map(q=>`<p>・${q}</p>`).join('')}<p class="q"><button class="link" data-d="${d.id}">この入口の場面を見る</button></p></article>`).join('');
+  $('doorGrid').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.door=b.dataset.d;st.world='all';location.hash='#scenes'});
+}
+
+/* report */
+$('books').innerHTML=[['総合編','長く生きる社会の見取り図','ビジョンとシナリオをつないだ要約。20頁ほど。'],['ビジョン編','人は長寿に何を望むか','描く会、アンケート、識者の言葉から。日本の人の価値観の記録。'],['シナリオ編','2050年の四つの世界','世界ごとの暮らし、制度、市場、途中の課題。'],['方法編','どう集め、どう描いたか','参加者の幅、同意、限界。論文の土台にもなる。']]
+ .map((b,i)=>`<div class="book"><div class="no">第${i+1}巻　${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p><div class="st">2027年4月　途中の版</div></div>`).join('');
+
+/* voice */
+try{$('hope').value=localStorage.getItem('tk-hope')||'';$('fear').value=localStorage.getItem('tk-fear')||''}catch(e){}
+$('voice').addEventListener('submit',e=>{e.preventDefault();try{localStorage.setItem('tk-hope',$('hope').value);localStorage.setItem('tk-fear',$('fear').value);$('saved').textContent='この画面に残しました。どこにも送られていません。'}catch(err){$('saved').textContent='この画面では残せませんでした。'}});
+$('clear').onclick=()=>{$('hope').value='';$('fear').value='';try{localStorage.removeItem('tk-hope');localStorage.removeItem('tk-fear')}catch(e){};$('saved').textContent='消しました。'};
+
+$('topScenes').innerHTML=[SC[0],SC[6],SC[7]].map(card).join('');
+
+/* routing */
+const views=['top','vision','worlds','scenes','doors','report','join'];
+function route(){
+  const h=location.hash.slice(1),v=views.includes(h)?h:'top';
+  views.forEach(x=>$('v-'+x).hidden=x!==v);
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)||null);
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='top')drawChart();if(v==='vision')drawVision();if(v==='worlds')drawWorlds();if(v==='scenes')drawScenes();if(v==='doors')drawDoors();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
