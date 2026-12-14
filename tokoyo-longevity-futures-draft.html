@@ -16,7 +16,7 @@
    COLOUR ground white / night sea #0E3A52, ink #16272F, indigo #165E83, yamabuki #F8B500 as the one accent
    TYPE Shippori Mincho B1 for titles (the logo face), Zen Kaku Gothic New for text
    LAYOUT laptop: chart full width under a quiet title strip, nav one line; phone: title, chart, then buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2233);--ink:light-dark(#16272F,#e6eef3);--sub:light-dark(#5B6770,#9fb3c0);--ai:light-dark(#165E83,#7fbfe0);--night:#0E3A52;--yam:#F8B500;--yamt:light-dark(#9C6B00,#F8B500);--rule:light-dark(#C9D3D9,#24475c);--mist:light-dark(#F2F5F7,#0f2d40)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2233);--ink:light-dark(#16272F,#e6eef3);--sub:light-dark(#5B6770,#9fb3c0);--ai:light-dark(#165E83,#7fbfe0);--night:#0E3A52;--fill:light-dark(#4A7590,#7fbfe0);--sea:light-dark(#EAF1F5,#0E3A52);--yam:#E6B422;--yamt:light-dark(#9C6B00,#F8B500);--rule:light-dark(#C9D3D9,#24475c);--mist:light-dark(#F2F5F7,#0f2d40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -39,21 +39,21 @@ nav a[aria-current=page]{color:var(--ai);box-shadow:inset 0 -2px 0 var(--yam)}
 .kick{color:var(--ai);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .kick::before{content:"";width:9px;height:9px;background:var(--yam)}
 .muted{color:var(--sub)}
-.sea{background:var(--night);color:#e6eef3}
+.sea{background:var(--sea);color:var(--ink)}
 .sea .in{display:grid;gap:18px}
 .seahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-.seahead h1{color:#fff;font-size:clamp(25px,4.6vw,52px);max-width:16em}
-.seahead p{max-width:30em;color:#c9d8e2;margin:0}
+.seahead h1{color:var(--ink);font-size:clamp(25px,4.6vw,52px);max-width:16em}
+.seahead p{max-width:30em;color:var(--sub);margin:0}
 .fig{position:relative;min-height:clamp(340px,46vw,520px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .island{cursor:pointer}
 .island:focus{outline:none}
 .island:hover .ring,.island:focus .ring{stroke:var(--yam);stroke-width:2.5}
-svg text{paint-order:stroke;stroke:#0E3A52;stroke-width:4px;font-family:"Zen Kaku Gothic New",sans-serif}
+svg text{font-family:"Zen Kaku Gothic New",sans-serif}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:11px 18px;border-radius:4px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);cursor:pointer;font-family:inherit}
 .btn.main{background:var(--yam);border-color:var(--yam);color:#16272F}
-.sea .btn{background:transparent;color:#fff;border-color:#4b7189}
+.sea .btn{background:var(--bg);color:var(--ink);border-color:var(--rule)}
 .sea .btn.main{background:var(--yam);color:#16272F;border-color:var(--yam)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
@@ -76,16 +76,16 @@ svg text{paint-order:stroke;stroke:#0E3A52;stroke-width:4px;font-family:"Zen Kak
 .detail h3{font-size:clamp(24px,3vw,34px)}
 .times{display:flex;flex-wrap:wrap;gap:6px}
 .times button{font:500 14px "Zen Kaku Gothic New";padding:8px 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.times button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.times button[aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
 dl{margin:0;display:grid;gap:10px}
 dt{font-size:13px;color:var(--yamt);font-weight:700}
 dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font:500 14px "Zen Kaku Gothic New";padding:7px 12px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.chips button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .filters{display:grid;gap:10px;margin-bottom:20px}
 .books{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.book{aspect-ratio:3/4;background:var(--night);color:#e6eef3;border-radius:3px 8px 8px 3px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 6px 0 0 #0a2c3f}
+.book{aspect-ratio:3/4;background:var(--mist);color:var(--ink);border:1px solid var(--rule);border-radius:3px 8px 8px 3px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 4px 0 0 var(--yam)}
 .book .no{color:var(--yam);font-size:13px;font-weight:700}
 .book h3{color:#fff;font-size:22px}
 .book p{margin:0;font-size:14px;color:#c9d8e2;line-height:1.65}
@@ -95,16 +95,16 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .steps{display:grid;gap:0;border-top:1px solid var(--rule)}
 .steps div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .steps b{color:var(--ai);white-space:nowrap}
-footer{background:var(--night);color:#c9d8e2;font-size:14px}
+footer{background:var(--mist);color:var(--sub);font-size:14px;border-top:1px solid var(--rule)}
 footer .in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-footer b{color:#fff;font-family:"Shippori Mincho B1",serif;font-size:18px}
-footer a{color:#fff}
+footer b{color:var(--ink);font-family:"Shippori Mincho B1",serif;font-size:18px}
+footer a{color:var(--ai)}
 @media(max-width:600px){nav{margin-left:0}nav a{font-size:13px;padding:5px 7px}.steps div{grid-template-columns:minmax(0,1fr);gap:2px}.quad .cell span{display:none}}
 @media(prefers-reduced-motion:reduce){.bob{animation:none!important}}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
 .tabs button{font:700 15px "Zen Kaku Gothic New";padding:9px 16px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.tabs button[aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
 .tabs button.empty{border-style:dashed;color:var(--sub)}
 .scene{font-size:17px;line-height:1.9;margin:0}
 .fix{background:var(--mist);border-radius:6px;padding:14px 16px;font-size:15px;display:grid;gap:6px}
@@ -423,25 +423,25 @@ $('askList').innerHTML=ASKS.map(([h,qs])=>`<div><h2 style="font-size:22px;margin
 const chart=$('chart');
 function drawChart(){
   const W=chart.clientWidth,H=chart.clientHeight,hz=H*.18,sm=W<560;
-  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f44"/><stop offset="1" stop-color="#1c5878"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174b66"/><stop offset="1" stop-color="#0E3A52"/></linearGradient></defs>`;
+  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F9FB"/><stop offset="1" stop-color="#E3EDF2"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6E5EC"/><stop offset="1" stop-color="#C3D7E1"/></linearGradient></defs>`;
   s+=`<rect width="${W}" height="${hz}" fill="url(#sk)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#se)"/>`;
-  s+=`<circle cx="${W*.82}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#F8B500" opacity=".9"/>`;
-  for(let i=1;i<9;i++){const y=hz+(H-hz)*(i/9)**1.4;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2c6585" stroke-width="${.5+i*.08}" stroke-dasharray="${2+i*3} ${6+i*4}" opacity=".7"/>`}
+  s+=`<circle cx="${W*.82}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#E6B422" opacity=".75"/>`;
+  for(let i=1;i<9;i++){const y=hz+(H-hz)*(i/9)**1.4;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#A9C4D2" stroke-width="${.5+i*.08}" stroke-dasharray="${2+i*3} ${6+i*4}" opacity=".7"/>`}
   const bx=W/2,by=H-(H-hz)*.12;
   const P=sm?[[.2,.14],[.5,.06],[.8,.14],[.2,.46],[.5,.40],[.8,.46]]:[[.12,.32],[.3,.08],[.5,.2],[.7,.08],[.88,.32],[.5,.52]];
   TH.forEach((t,i)=>{const x=W*P[i][0],y=hz+(H-hz)*P[i][1]+20,r=Math.max(22,Math.min(44,W*.04)),sel=t.id===st.th;
-    s+=`<line x1="${bx}" y1="${by-10}" x2="${x}" y2="${y+r*.3}" stroke="#F8B500" stroke-width="1.2" stroke-dasharray="2 6" opacity="${sel?.9:.3}"/>`;
+    s+=`<line x1="${bx}" y1="${by-10}" x2="${x}" y2="${y+r*.3}" stroke="#B8901A" stroke-width="1.2" stroke-dasharray="2 6" opacity="${sel?.8:.3}"/>`;
     s+=`<g class="island" tabindex="0" role="button" aria-label="「${t.t}」を表示する" data-t="${t.id}">`;
-    s+=`<ellipse class="ring" cx="${x}" cy="${y+r*.28}" rx="${r*1.5}" ry="${r*.42}" fill="none" stroke="${sel?'#F8B500':'#5d8aa3'}" stroke-width="${sel?2.5:1}"/>`;
-    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x-r*.7},${y-r*.55} ${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28}Z" fill="${i%2?'#2f7a5c':'#3f6b55'}"/>`;
-    s+=`<path d="M${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28} L${x+r*.4},${y+r*.28}Z" fill="#1f5a44"/>`;
-    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x},${y+r*.1} ${x+r*1.3},${y+r*.28}Z" fill="#e9dcb4" opacity=".8"/>`;
+    s+=`<ellipse class="ring" cx="${x}" cy="${y+r*.28}" rx="${r*1.5}" ry="${r*.42}" fill="none" stroke="${sel?'#D9A21B':'#8FB0C2'}" stroke-width="${sel?2.5:1}"/>`;
+    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x-r*.7},${y-r*.55} ${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28}Z" fill="${i%2?'#7FA68F':'#8CAF97'}"/>`;
+    s+=`<path d="M${x-r*.1},${y-r*.75} Q${x+r*.5},${y-r*.95} ${x+r*1.3},${y+r*.28} L${x+r*.4},${y+r*.28}Z" fill="#6A947C"/>`;
+    s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x},${y+r*.1} ${x+r*1.3},${y+r*.28}Z" fill="#F1E8CF" opacity=".9"/>`;
     const full=W>=1000,lab=full?t.t:t.short,fs=full?15:(sm?13:15),lw=lab.length*fs+(full?18:16),lh=fs+12;
     const lx=Math.min(Math.max(x,lw/2+6),W-lw/2-6),ly=y+r*.28+8;
-    s+=`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="${lh}" rx="${lh/2}" fill="#0b2f44" opacity=".88"/>`;
-    s+=`<text x="${lx}" y="${ly+lh/2+fs*.36}" fill="#fff" font-size="${fs}" font-weight="700" text-anchor="middle">${esc(lab)}</text></g>`});
-  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#e6eef3"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#e6eef3" stroke-width="2"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#F8B500"/></g>`;
-  s+=`<text x="${bx}" y="${by+26}" fill="#c9d8e2" font-size="13" text-anchor="middle">いま（2026年）から2050年頃へ</text>`;
+    s+=`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="${lh}" rx="${lh/2}" fill="#ffffff" opacity=".9" stroke="#C9D3D9"/>`;
+    s+=`<text x="${lx}" y="${ly+lh/2+fs*.36}" fill="#16272F" font-size="${fs}" font-weight="700" text-anchor="middle">${esc(lab)}</text></g>`});
+  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#ffffff" stroke="#8FA9B8"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#5B6770" stroke-width="1.5"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#E6B422"/></g>`;
+  s+=`<text x="${bx}" y="${by+26}" fill="#5B6770" font-size="13" text-anchor="middle">いま（2026年）から2050年頃へ</text>`;
   chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
   chart.querySelectorAll('.island').forEach(g=>{const go=()=>{st.th=g.dataset.t;location.hash='#themes'};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 }
