@@ -122,6 +122,27 @@ footer a{color:#fff}
 .tech div{border-left:3px solid var(--rule);padding-left:14px}
 .tech b{font-family:"Shippori Mincho B1",serif;font-size:18px}
 .note{font-size:13px;color:var(--sub)}
+
+/* v4: boxes and filled buttons (v2) + mincho for reading text (v3) */
+body{line-height:1.85}
+.lead{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:.01em}
+h2{font-weight:600}
+.card h3,.br h3{font-weight:600}
+.cell b{font-weight:600}
+.detail h3{font-weight:600}
+.scene{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:2}
+.tbl th{border-bottom:1px solid var(--ink)}
+.tbl td.v{font-family:"Shippori Mincho B1",serif;font-size:16px}
+.ask{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.6;margin:0}
+.asks{display:grid;gap:12px}
+.asks div{border:1px solid var(--rule);border-radius:6px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 24px}
+.asks span{font-size:13px;color:var(--sub);padding-top:6px}
+.adds{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.adds div{border:1px solid var(--rule);border-radius:6px;padding:18px}
+.adds b{font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:600;display:block;margin-bottom:6px;line-height:1.5}
+.adds p{margin:0;color:var(--sub);font-size:15px}
+.you{margin-top:6px;border:1px solid var(--rule);border-left:3px solid var(--yam);border-radius:6px;padding:14px 16px}
+@media(max-width:600px){.asks div{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -130,7 +151,7 @@ footer a{color:#fff}
 <header><div class="in">
   <a class="logo" href="#top">常世未来財団<small>長寿の未来図</small></a>
   <nav id="nav">
-    <a href="#top">はじめに</a><a href="#vision">望む未来</a><a href="#themes">六つのテーマ</a><a href="#branches">分岐と兆し</a><a href="#tech">技術</a><a href="#report">報告書</a><a href="#join">参加する</a>
+    <a href="#top">はじめに</a><a href="#vision">望む未来</a><a href="#themes">六つのテーマ</a><a href="#branches">分岐と兆し</a><a href="#questions">問い</a><a href="#tech">技術</a><a href="#report">報告書</a><a href="#join">参加する</a>
   </nav>
 </div></header>
 
@@ -148,6 +169,11 @@ footer a{color:#fff}
     <div class="kick">2050年の場面から</div>
     <h2 style="font-size:28px;margin-bottom:18px">同じ人の暮らしが、仕組みひとつで分かれる。</h2>
     <div class="grid" id="topScenes"></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <div class="kick">この調査が加える論点</div>
+    <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:26px;max-width:22em">国の科学技術予測が描いた2050年の上に、長く生きることに固有の問いを足します。</h2>
+    <div class="adds" id="adds"></div>
   </div></div>
   <div class="band" style="background:var(--mist)"><div class="in two">
     <div><div class="kick">この調査について</div><h2 style="font-size:28px">描いてから、選ぶ。</h2></div>
@@ -184,6 +210,7 @@ footer a{color:#fff}
       <p id="thQ" style="margin:0;font-size:18px;font-weight:500;color:var(--ai)"></p>
       <div class="fix" id="thFix"></div>
       <p class="note" id="thTech"></p>
+      <div class="you"><div class="kick" style="margin-bottom:6px">あなたへの問い</div><p class="ask" id="thAsk"></p></div>
     </div>
     <div class="detail">
       <div class="tabs" id="worldTabs"></div>
@@ -207,6 +234,14 @@ footer a{color:#fff}
   <div class="chips" id="indChips" style="margin:10px 0 12px"></div>
   <div class="tblwrap"><table class="tbl"><thead><tr><th>分岐</th><th>指標</th><th>いまの値</th><th>時点</th><th>更新</th><th>出どころ</th></tr></thead><tbody id="indBody"></tbody></table></div>
   <p class="note" style="margin-top:12px">指標は全国の平均だけで読まず、男女別、地域別、世帯別の分布で持ちます。前と比べられない値（調べ方が変わったもの）は、そう書いて並べます。統計がないと分かったもの（在宅で痛みを和らげる医療の届き方、透析の受診先を失った人の数など）は、財団が最初に数える候補です。</p>
+</div></div></section>
+
+<section class="view" id="v-questions" hidden><div class="band"><div class="in">
+  <div class="kick">問い</div>
+  <h1 class="lead" style="margin-bottom:10px">答えより先に、問いを置く。</h1>
+  <p class="muted" style="max-width:46em;margin-top:0">描く会でも、聞き取りでも、同じ問いから始めます。「何歳まで生きたいか」とは聞きません。何があれば続けたいか、何が欠けたら終わりにしたいかを、続けて聞きます。</p>
+  <div id="askList" style="margin-top:26px;display:grid;gap:40px"></div>
+  <div class="btns" style="margin-top:32px"><a class="btn main" href="#join">試しに答えてみる</a><a class="btn" href="#themes">テーマの世界を見る</a></div>
 </div></div></section>
 
 <section class="view" id="v-tech" hidden><div class="band"><div class="in two">
@@ -363,6 +398,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 let st={th:'A',w:'fall',ind:'all'};
 
+
+const ADDS=[
+ ['延ばさない望みも、同じ重さで','長く生きたい声と、延ばさない、決めずにおく、早く降りたい声を、一つの見出しに畳まずに並べます。'],
+ ['利益と引き換えの「統制」の世界','何かを守るために誰かが制約を置く世界を、悪い世界としてではなく、費用と新しい排除を伴う選択として描きます。'],
+ ['技術ごとに、問いの形が変わる','薬、機器、移植、分身で、決める人、止まることの意味、渡せるものが変わります。一つの技術が全体を変える前提を置きません。'],
+ ['届いたあと、続けられるか','製造元の撤退や保守の打ち切りで、受け続けてきたものが止まるとき、誰が引き受けるかを問います。'],
+ ['死の合図なしに渡す','持ち主が長く健康なとき、役職、財産、教え、分身を止める権限を、いつ誰に渡すかを問います。'],
+ ['分岐を、指標で見張る','世界が分かれる所を仮説として置き、公的な統計で向きを読み、毎年更新します。']];
+const ASKS=[
+ ['芯の問い',[['長く生きられるとしたら、どう生きたいか。',''],['何が怖いか。',''],['何があれば続けたいか。何が欠けたら、終わりにしたいか。','']]],
+ ['分岐を見る前に',[['この10年で、長生きをめぐって、あなたや周りの人の暮らしが分かれたのはいつで、何によってか。',''],['続けたいことを続けられた、またはあきらめた経験はあるか。何が違えば、選択が変わったか。','']]],
+ ['テーマごとに',[]],
+ ['分岐を見たあとに',[['あなたの経験で、どの分岐にも当てはまらないものはどれか。',''],['仮説と逆の結果になった例はあるか。',''],['この分岐を捨てるとしたら、理由は何か。',''],['ここに出てこない人は誰か。','']]],
+ ['兆しを集める',[['あなたの周りで、この分岐がどちらかへ動いたと感じた出来事はあるか。','']]]];
+const TASK={A:'いま誰に頼っていて、その人が倒れたら誰が代わるか。',B:'大切な人と、望む長さが違ったらどうするか。家の契約や入院のとき、保証人を誰に頼むか。',C:'健康な時間が10年延びたら、何を続け、何に移り、何もしない時間をどれだけ持ちたいか。',D:'あなたが持っているものを、いつ、誰に、どう渡したいか。',E:'どんな条件なら続け、どんな条件ならやめたいか。',F:'受け続けているものが来月止まると知らされたら、誰に何を求めるか。'};
+ASKS[2][1]=TH.map(t=>[TASK[t.id],t.t]);
+$('adds').innerHTML=ADDS.map(a=>`<div><b>${esc(a[0])}</b><p>${esc(a[1])}</p></div>`).join('');
+$('askList').innerHTML=ASKS.map(([h,qs])=>`<div><h2 style="font-size:22px;margin-bottom:6px">${esc(h)}</h2><div class="asks">${qs.map(q=>q[1]?`<div><span>${esc(q[1])}</span><p class="ask">${esc(q[0])}</p></div>`:`<div style="grid-template-columns:minmax(0,1fr)"><p class="ask">${esc(q[0])}</p></div>`).join('')}</div></div>`).join('');
+
 /* chart：六つの島 */
 const chart=$('chart');
 function drawChart(){
@@ -411,6 +465,7 @@ function drawThemes(){
   $('thTitle').textContent=t.t;$('thQ').textContent=t.q;
   $('thFix').innerHTML=`<div><b>そろえるもの</b>　${esc(t.fix)}</div><div><b>変えるもの</b>　${esc(t.vary)}</div>`;
   $('thTech').innerHTML=`<b>技術を替えると</b>　${esc(t.tech)}`;
+  $('thAsk').textContent=TASK[t.id];
   $('worldTabs').innerHTML=WK.map(([k,l])=>`<button data-w="${k}" aria-pressed="${st.w===k}" class="${k==='trans'?'empty':''}">${l}</button>`).join('');
   $('worldTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.w=b.dataset.w;drawThemes()});
   if(st.w==='trans'){
@@ -448,7 +503,7 @@ $('voice').addEventListener('submit',e=>{e.preventDefault();try{localStorage.set
 $('clear').onclick=()=>{$('hope').value='';$('fear').value='';try{localStorage.removeItem('tk2-hope');localStorage.removeItem('tk2-fear')}catch(e){};$('saved').textContent='消しました。'};
 
 /* routing */
-const views=['top','vision','themes','branches','tech','report','join'];
+const views=['top','vision','themes','branches','questions','tech','report','join'];
 function route(){
   const h=location.hash.slice(1),v=views.includes(h)?h:'top';
   views.forEach(x=>$('v-'+x).hidden=x!==v);
