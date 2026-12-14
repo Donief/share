@@ -8,15 +8,15 @@
 <meta name="claude:search" content="長く生きる未来を、望む姿と六つのテーマの十八の世界、分岐と兆し、定点観測の指標で示す、財団のサイトの試作です。海図の島を押すと、そのテーマの三つの世界が表示される。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed: a foundation's public face, still a draft
    IDEA a sea chart toward 常世 (the land beyond the sea): you sail from today to four islands, the four worlds of 2050
    PICTURE a night-sea chart with four islands placed on the two axes, a small boat at "today"; islands open their world
-   COLOUR ground white / night sea #0E3A52, ink #16272F, indigo #165E83, yamabuki #F8B500 as the one accent
+   COLOUR follows the logo spec (2026-10-21) shared with the pamphlet and tokoyo-futures.org: paper #FCF9F2, text #1B2A33, indigo #165E83 for small fills, deep indigo #0E3A52 for type only, yamabuki #F8B500 as dots and thin marks
    TYPE Shippori Mincho B1 for titles (the logo face), Zen Kaku Gothic New for text
    LAYOUT laptop: chart full width under a quiet title strip, nav one line; phone: title, chart, then buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2233);--ink:light-dark(#16272F,#e6eef3);--sub:light-dark(#5B6770,#9fb3c0);--ai:light-dark(#165E83,#7fbfe0);--night:#0E3A52;--fill:light-dark(#4A7590,#7fbfe0);--sea:light-dark(#EAF1F5,#0E3A52);--yam:#E6B422;--yamt:light-dark(#9C6B00,#F8B500);--rule:light-dark(#C9D3D9,#24475c);--mist:light-dark(#F2F5F7,#0f2d40)}
+:root{color-scheme:light;--bg:#FEFDFB;--card:#FFFFFF;--ink:#1B2A33;--sub:#55615F;--ai:#165E83;--night:#0E3A52;--fill:#165E83;--sea:#F8F6F2;--yam:#F8B500;--yamt:#9C6B00;--rule:#E2DED6;--mist:#F6F4F0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -27,7 +27,7 @@ a{color:var(--ai)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.logo{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;letter-spacing:.06em}.logo img{display:block}.logo small{margin-left:4px}
 .logo small{font:500 12px "Zen Kaku Gothic New";color:var(--sub);margin-left:8px}
 nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
 nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 9px;border-radius:4px;white-space:nowrap}
@@ -42,7 +42,7 @@ nav a[aria-current=page]{color:var(--ai);box-shadow:inset 0 -2px 0 var(--yam)}
 .sea{background:var(--sea);color:var(--ink)}
 .sea .in{display:grid;gap:18px}
 .seahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
-.seahead h1{color:var(--ink);font-size:clamp(25px,4.6vw,52px);max-width:16em}
+.seahead h1{color:var(--night);font-size:clamp(25px,4.6vw,52px);max-width:16em}
 .seahead p{max-width:30em;color:var(--sub);margin:0}
 .fig{position:relative;min-height:clamp(340px,46vw,520px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -51,12 +51,12 @@ nav a[aria-current=page]{color:var(--ai);box-shadow:inset 0 -2px 0 var(--yam)}
 .island:hover .ring,.island:focus .ring{stroke:var(--yam);stroke-width:2.5}
 svg text{font-family:"Zen Kaku Gothic New",sans-serif}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;padding:11px 18px;border-radius:4px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);cursor:pointer;font-family:inherit}
-.btn.main{background:var(--yam);border-color:var(--yam);color:#16272F}
-.sea .btn{background:var(--bg);color:var(--ink);border-color:var(--rule)}
-.sea .btn.main{background:var(--yam);color:#16272F;border-color:var(--yam)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--ai);color:var(--ai);background:transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--ai);border-color:var(--ai);color:#fff}
+.sea .btn{background:transparent;color:var(--ai);border-color:var(--ai)}
+.sea .btn.main{background:var(--ai);color:#fff;border-color:var(--ai)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.card{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
 .card .tag{font-size:13px;color:var(--yamt);font-weight:700}
 .card h3{font-size:20px}
 .card p{margin:0}
@@ -67,7 +67,7 @@ svg text{font-family:"Zen Kaku Gothic New",sans-serif}
 .quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
 .ax{font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center}
 .axv{writing-mode:vertical-rl;padding:0 2px}
-.cell{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--bg);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.cell{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .cell:hover{border-color:var(--ai)}
 .cell[aria-pressed=true]{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
 .cell b{font-family:"Shippori Mincho B1",serif;font-size:19px}
@@ -145,13 +145,15 @@ h2{font-weight:600}
 .adds p{margin:0;color:var(--sub);font-size:15px}
 .you{margin-top:6px;border:1px solid var(--rule);border-left:3px solid var(--yam);border-radius:6px;padding:14px 16px}
 @media(max-width:600px){.asks div{grid-template-columns:minmax(0,1fr)}}
+.tag,.cell .id,.num{font-family:"EB Garamond","Zen Kaku Gothic New",serif;letter-spacing:.04em}
+h1,h2,h3{color:var(--night)}
 </style>
 </head>
 <body>
 
 <div class="draft">試作（2026年12月）。望む姿、世界、分岐はどれも仮説で、まだ誰の声も通していません。場面の人物はすべて架空です。</div>
 <header><div class="in">
-  <a class="logo" href="#top">常世未来財団<small>長寿の未来図</small></a>
+  <a class="logo" href="#top"><img src="data:image/png;base64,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" alt="" width="34" height="25">常世未来財団<small>長寿の未来図</small></a>
   <nav id="nav">
     <a href="#top">はじめに</a><a href="#vision">望む未来</a><a href="#themes">六つのテーマ</a><a href="#branches">分岐と兆し</a><a href="#questions">問い</a><a href="#tech">技術</a><a href="#report">報告書</a><a href="#join">参加する</a>
   </nav>
@@ -423,9 +425,9 @@ $('askList').innerHTML=ASKS.map(([h,qs])=>`<div><h2 style="font-size:22px;margin
 const chart=$('chart');
 function drawChart(){
   const W=chart.clientWidth,H=chart.clientHeight,hz=H*.18,sm=W<560;
-  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F9FB"/><stop offset="1" stop-color="#E3EDF2"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6E5EC"/><stop offset="1" stop-color="#C3D7E1"/></linearGradient></defs>`;
+  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8F6F2"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECEF"/><stop offset="1" stop-color="#D3E0E6"/></linearGradient></defs>`;
   s+=`<rect width="${W}" height="${hz}" fill="url(#sk)"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#se)"/>`;
-  s+=`<circle cx="${W*.82}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#E6B422" opacity=".75"/>`;
+  s+=`<circle cx="${W*.82}" cy="${hz*.55}" r="${Math.min(22,hz*.3)}" fill="#F8B500" opacity=".85"/>`;
   for(let i=1;i<9;i++){const y=hz+(H-hz)*(i/9)**1.4;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#A9C4D2" stroke-width="${.5+i*.08}" stroke-dasharray="${2+i*3} ${6+i*4}" opacity=".7"/>`}
   const bx=W/2,by=H-(H-hz)*.12;
   const P=sm?[[.2,.14],[.5,.06],[.8,.14],[.2,.46],[.5,.40],[.8,.46]]:[[.12,.32],[.3,.08],[.5,.2],[.7,.08],[.88,.32],[.5,.52]];
@@ -438,9 +440,9 @@ function drawChart(){
     s+=`<path d="M${x-r*1.3},${y+r*.28} Q${x},${y+r*.1} ${x+r*1.3},${y+r*.28}Z" fill="#F1E8CF" opacity=".9"/>`;
     const full=W>=1000,lab=full?t.t:t.short,fs=full?15:(sm?13:15),lw=lab.length*fs+(full?18:16),lh=fs+12;
     const lx=Math.min(Math.max(x,lw/2+6),W-lw/2-6),ly=y+r*.28+8;
-    s+=`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="${lh}" rx="${lh/2}" fill="#ffffff" opacity=".9" stroke="#C9D3D9"/>`;
-    s+=`<text x="${lx}" y="${ly+lh/2+fs*.36}" fill="#16272F" font-size="${fs}" font-weight="700" text-anchor="middle">${esc(lab)}</text></g>`});
-  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#ffffff" stroke="#8FA9B8"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#5B6770" stroke-width="1.5"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#E6B422"/></g>`;
+    s+=`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="${lh}" rx="${lh/2}" fill="#FFFFFF" opacity=".95" stroke="#E2DED6"/>`;
+    s+=`<text x="${lx}" y="${ly+lh/2+fs*.36}" fill="#1B2A33" font-size="${fs}" font-weight="700" text-anchor="middle">${esc(lab)}</text></g>`});
+  s+=`<g class="bob" style="animation:bob 3.2s ease-in-out infinite"><path d="M${bx-22},${by} L${bx+22},${by} L${bx+14},${by+9} L${bx-14},${by+9}Z" fill="#ffffff" stroke="#8FA9B8"/><line x1="${bx}" y1="${by}" x2="${bx}" y2="${by-30}" stroke="#5B6770" stroke-width="1.5"/><path d="M${bx+1},${by-28} L${bx+17},${by-6} L${bx+1},${by-6}Z" fill="#F8B500"/></g>`;
   s+=`<text x="${bx}" y="${by+26}" fill="#5B6770" font-size="13" text-anchor="middle">いま（2026年）から2050年頃へ</text>`;
   chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
   chart.querySelectorAll('.island').forEach(g=>{const go=()=>{st.th=g.dataset.t;location.hash='#themes'};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
